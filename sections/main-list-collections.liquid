@@ -1,0 +1,51 @@
+<section class="section">
+  <div class="container container--wide">
+    <div class="utility-hero" data-stagger="100">
+      <span class="eyebrow eyebrow--plain" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+      <h1 class="display-lg" data-split data-reveal="lines">{{ section.settings.title | escape }}</h1>
+    </div>
+
+    {%- paginate collections by 12 -%}
+      <div class="collections-grid" data-stagger="80">
+        {%- for collection in collections -%}
+          <a href="{{ collection.url }}" class="team-card" data-reveal="clip">
+            <div class="team-card__img media" data-zoom>
+              {%- if collection.featured_image != blank -%}
+                {% render 'image', image: collection.featured_image, sizes: '(min-width: 990px) 33vw, 100vw' %}
+              {%- else -%}
+                <div class="placeholder-media">{{ 'collection-4' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+              {%- endif -%}
+            </div>
+            <div class="team-card__body">
+              <span class="team-card__name">{{ collection.title | escape }}</span>
+              <span class="team-card__count">{{ 'sections.collection_list.products_count' | t: count: collection.products_count }}</span>
+            </div>
+            <span class="team-card__arrow">{% render 'icon', name: 'arrow-up-right', size: 17 %}</span>
+          </a>
+        {%- endfor -%}
+      </div>
+
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Browse"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "All collections"
+    }
+  ]
+}
+{% endschema %}

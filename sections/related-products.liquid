@@ -1,0 +1,87 @@
+<section class="section">
+  <div class="container container--wide">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title
+    %}
+
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      <div class="grid grid--4 product-grid" data-stagger="70">
+        {%- for product in recommendations.products limit: section.settings.limit -%}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <product-recommendations
+        data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}"
+      >
+        <div class="grid grid--4 product-grid">
+          {%- for i in (1..section.settings.limit) -%}
+            <div class="skeleton" style="aspect-ratio: 3/4.6;"></div>
+          {%- endfor -%}
+        </div>
+      </product-recommendations>
+      <script>
+        if (!customElements.get('product-recommendations')) {
+          customElements.define(
+            'product-recommendations',
+            class extends HTMLElement {
+              connectedCallback() {
+                const observer = new IntersectionObserver(
+                  async ([entry]) => {
+                    if (!entry.isIntersecting) return;
+                    observer.disconnect();
+                    try {
+                      const res = await fetch(this.dataset.url);
+                      const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
+                      const fresh = doc.querySelector('product-recommendations, .product-grid');
+                      if (fresh && fresh.innerHTML.trim().length) {
+                        this.innerHTML = fresh.innerHTML;
+                        window.TifoMotion?.refresh();
+                      } else {
+                        this.closest('.shopify-section').style.display = 'none';
+                      }
+                    } catch {
+                      this.closest('.shopify-section').style.display = 'none';
+                    }
+                  },
+                  { rootMargin: '400px 0px' }
+                );
+                observer.observe(this);
+              }
+            }
+          );
+        }
+      </script>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Related products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Complete the kit"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "You may also like"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ]
+}
+{% endschema %}

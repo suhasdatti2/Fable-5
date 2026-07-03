@@ -1,0 +1,94 @@
+<section class="section section--flush insta">
+  <div class="container container--wide" style="margin-block-end: clamp(2rem, 5vw, 3.5rem);">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title,
+      link_label: section.settings.handle,
+      link_url: section.settings.profile_url,
+      center: true
+    %}
+  </div>
+
+  <div class="insta__grid" data-stagger="50">
+    {%- for block in section.blocks -%}
+      <a
+        href="{{ block.settings.link | default: section.settings.profile_url | default: '#' }}"
+        class="insta__item"
+        data-reveal="scale"
+        {% if block.settings.link != blank or section.settings.profile_url != blank %}target="_blank" rel="noopener" aria-describedby="a11y-new-window-message"{% endif %}
+        {{ block.shopify_attributes }}
+      >
+        {%- if block.settings.image != blank -%}
+          {% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 17vw, 33vw', aspect: '1/1' %}
+        {%- else -%}
+          <div class="placeholder-media">{{ 'image' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+        {%- endif -%}
+        {% render 'icon', name: 'instagram', size: 26 %}
+        <span class="visually-hidden">{{ 'sections.instagram.view_post' | t }}</span>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Instagram gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Community"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Worn worldwide"
+    },
+    {
+      "type": "text",
+      "id": "handle",
+      "label": "Handle",
+      "default": "@tifo.worldwide"
+    },
+    {
+      "type": "url",
+      "id": "profile_url",
+      "label": "Profile URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Post",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Post link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Instagram gallery",
+      "blocks": [
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" },
+        { "type": "post" }
+      ]
+    }
+  ]
+}
+{% endschema %}

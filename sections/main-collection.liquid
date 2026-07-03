@@ -1,0 +1,217 @@
+{%- liquid
+  assign per_page = section.settings.per_page
+  assign show_filters = section.settings.enable_filtering
+-%}
+
+<section class="section" style="padding-block-start: calc(var(--section-space) * 0.4);">
+  <div class="container container--wide">
+    <div class="collection-layout{% if show_filters and section.settings.filter_layout == 'sidebar' %} collection-layout--sidebar{% endif %}">
+      {%- if show_filters and section.settings.filter_layout == 'sidebar' -%}
+        <aside class="collection-layout__aside" aria-label="{{ 'collections.filters.title' | t }}">
+          {% render 'facets', results: collection, section_id: section.id %}
+        </aside>
+      {%- endif -%}
+
+      <div>
+        <div data-collection-region data-section-id="{{ section.id }}">
+          <div class="collection-toolbar">
+            <span class="collection-toolbar__count" role="status">
+              {{ 'collections.general.products_count' | t: count: collection.products_count }}
+            </span>
+            <div class="collection-toolbar__actions">
+              {%- if show_filters and section.settings.filter_layout == 'drawer' -%}
+                <button type="button" class="chip" data-drawer-open="FacetsDrawer-{{ section.id }}">
+                  {% render 'icon', name: 'filter', size: 15 %}
+                  {{ 'collections.filters.title' | t }}
+                </button>
+              {%- endif -%}
+              {%- if section.settings.enable_sorting -%}
+                <form id="SortForm-{{ section.id }}">
+                  <label class="visually-hidden" for="SortBy-{{ section.id }}">{{ 'collections.sorting.title' | t }}</label>
+                  <div class="select-wrap">
+                    <select
+                      id="SortBy-{{ section.id }}"
+                      class="select"
+                      style="min-height: 42px; padding-block: 0.4em;"
+                      data-sort-select
+                    >
+                      {%- for option in collection.sort_options -%}
+                        <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>
+                          {{ option.name }}
+                        </option>
+                      {%- endfor -%}
+                    </select>
+                    {% render 'icon', name: 'chevron-down', size: 14 %}
+                  </div>
+                </form>
+              {%- endif -%}
+            </div>
+          </div>
+
+          {%- liquid
+            assign active_count = 0
+            for filter in collection.filters
+              assign active_count = active_count | plus: filter.active_values.size
+            endfor
+          -%}
+          {%- if active_count > 0 or collection.filters.first.min_value.value or collection.filters.first.max_value.value -%}
+            <div class="active-facets">
+              {%- for filter in collection.filters -%}
+                {%- for value in filter.active_values -%}
+                  <a href="{{ value.url_to_remove }}" class="chip is-active" data-facet-link>
+                    {{ value.label | escape }}
+                    {% render 'icon', name: 'close', size: 12 %}
+                  </a>
+                {%- endfor -%}
+                {%- if filter.type == 'price_range' -%}
+                  {%- if filter.min_value.value or filter.max_value.value -%}
+                    <a href="{{ filter.url_to_remove }}" class="chip is-active" data-facet-link>
+                      {{ filter.min_value.value | default: 0 | money }} &ndash; {{ filter.max_value.value | default: filter.range_max | money }}
+                      {% render 'icon', name: 'close', size: 12 %}
+                    </a>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- paginate collection.products by per_page -%}
+            {%- if collection.products.size == 0 -%}
+              <div class="collection-empty">
+                <h2 class="h3">{{ 'collections.general.no_matches' | t }}</h2>
+                <a href="{{ collection.url }}" class="btn btn--outline" data-facet-link>{{ 'collections.filters.clear_all' | t }}</a>
+              </div>
+            {%- else -%}
+              <div
+                class="product-grid"
+                data-product-grid
+                data-stagger="50"
+                style="--grid-cols: {{ section.settings.columns }}; --grid-cols-mobile: {{ section.settings.columns_mobile }};"
+              >
+                {%- for product in collection.products -%}
+                  {% render 'product-card', product: product, index: forloop.index0 %}
+                {%- endfor -%}
+              </div>
+
+              {%- if section.settings.pagination_style == 'infinite' -%}
+                {%- if paginate.next -%}
+                  <span data-next-url="{{ paginate.next.url }}" hidden></span>
+                  <infinite-scroll class="infinite-sentinel" aria-hidden="true"></infinite-scroll>
+                {%- endif -%}
+              {%- else -%}
+                {% render 'pagination', paginate: paginate, ajax: true %}
+              {%- endif -%}
+            {%- endif -%}
+          {%- endpaginate -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if show_filters and section.settings.filter_layout == 'drawer' -%}
+  <div id="FacetsDrawer-{{ section.id }}" class="drawer drawer--start" aria-hidden="true" role="dialog" aria-modal="true" aria-label="{{ 'collections.filters.title' | t }}">
+    <div class="drawer__overlay"></div>
+    <div class="drawer__panel" tabindex="-1">
+      <div class="drawer__header">
+        <span class="drawer__title">{% render 'icon', name: 'filter', size: 17 %} {{ 'collections.filters.title' | t }}</span>
+        <button type="button" class="icon-btn" data-drawer-close aria-label="{{ 'general.accessibility.close' | t }}">
+          {% render 'icon', name: 'close', size: 20 %}
+        </button>
+      </div>
+      <div class="drawer__body">
+        {% render 'facets', results: collection, section_id: section.id %}
+      </div>
+      <div class="drawer__footer">
+        <button type="button" class="btn btn--primary btn--full" data-drawer-close>
+          {{ 'collections.filters.apply' | t }}
+        </button>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+<script src="{{ 'facets.js' | asset_url }}" type="module"></script>
+<script>
+  (() => {
+    const sort = document.getElementById('SortBy-{{ section.id }}');
+    if (!sort) return;
+    sort.addEventListener('change', () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set('sort_by', sort.value);
+      const facets = document.querySelector('facets-form');
+      if (facets) {
+        facets.renderFromUrl(`${url.search}`, true);
+      } else {
+        window.location.href = url.toString();
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Collection grid",
+  "settings": [
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "min": 1,
+      "max": 2,
+      "step": 1,
+      "default": 2
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "filter_layout",
+      "label": "Filter layout",
+      "options": [
+        { "value": "sidebar", "label": "Sidebar" },
+        { "value": "drawer", "label": "Drawer" }
+      ],
+      "default": "sidebar"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "pagination_style",
+      "label": "Pagination",
+      "options": [
+        { "value": "paged", "label": "Numbered pages" },
+        { "value": "infinite", "label": "Infinite scroll" }
+      ],
+      "default": "infinite"
+    }
+  ]
+}
+{% endschema %}

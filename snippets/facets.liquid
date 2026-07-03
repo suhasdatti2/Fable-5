@@ -1,0 +1,74 @@
+{%- comment -%}
+  Filter groups + sort, driven by storefront filters.
+  Usage: {% render 'facets', results: collection, section_id: section.id %}
+{%- endcomment -%}
+
+<facets-form data-section-id="{{ section_id }}">
+  <form id="FacetsForm-{{ section_id }}">
+    {%- if results.terms -%}
+      <input type="hidden" name="q" value="{{ results.terms | escape }}">
+    {%- endif -%}
+
+    {%- for filter in results.filters -%}
+      <details class="facet-group" {% if forloop.index <= 3 %}open{% endif %}>
+        <summary class="facet-group__summary">
+          <span>
+            {{ filter.label | escape }}
+            {%- if filter.active_values.size > 0 %}
+              <span class="text-accent">({{ filter.active_values.size }})</span>
+            {%- endif -%}
+          </span>
+          {% render 'icon', name: 'chevron-down', size: 15 %}
+        </summary>
+        <div class="facet-group__body">
+          {%- case filter.type -%}
+            {%- when 'boolean', 'list' -%}
+              {%- for value in filter.values -%}
+                <label class="facet-checkbox{% if value.count == 0 and value.active == false %} facet-checkbox--disabled{% endif %}">
+                  <input
+                    type="checkbox"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value }}"
+                    {% if value.active %}checked{% endif %}
+                    {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                  >
+                  <span>{{ value.label | escape }}</span>
+                  <span class="text-faint">({{ value.count }})</span>
+                </label>
+              {%- endfor -%}
+            {%- when 'price_range' -%}
+              {%- assign currency = cart.currency.symbol -%}
+              <div class="facet-price">
+                <div class="field">
+                  <label class="field__label" for="Facet-Price-Min-{{ section_id }}">{{ 'collections.filters.from' | t }} ({{ currency }})</label>
+                  <input
+                    id="Facet-Price-Min-{{ section_id }}"
+                    class="input"
+                    name="{{ filter.min_value.param_name }}"
+                    type="number"
+                    inputmode="decimal"
+                    placeholder="0"
+                    min="0"
+                    {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                  >
+                </div>
+                <div class="field">
+                  <label class="field__label" for="Facet-Price-Max-{{ section_id }}">{{ 'collections.filters.to' | t }} ({{ currency }})</label>
+                  <input
+                    id="Facet-Price-Max-{{ section_id }}"
+                    class="input"
+                    name="{{ filter.max_value.param_name }}"
+                    type="number"
+                    inputmode="decimal"
+                    placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                    min="0"
+                    {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                  >
+                </div>
+              </div>
+          {%- endcase -%}
+        </div>
+      </details>
+    {%- endfor -%}
+  </form>
+</facets-form>

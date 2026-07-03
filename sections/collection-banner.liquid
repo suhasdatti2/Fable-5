@@ -1,0 +1,44 @@
+{%- if section.settings.show_image and collection.image != blank -%}
+  <div class="collection-banner" data-progress>
+    <div class="collection-banner__bg" data-zoom>
+      {% render 'image', image: collection.image, sizes: '100vw', loading: 'eager', fetchpriority: 'high' %}
+    </div>
+    <div class="container container--wide collection-banner__inner" data-stagger="90">
+      <span class="eyebrow" data-reveal="fade">{{ 'collections.general.collection' | t }}</span>
+      <h1 class="display-lg" data-split data-reveal="lines">{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="collection-banner__desc" data-reveal="">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- else -%}
+  <div class="collection-banner collection-banner--plain">
+    <div class="container container--wide collection-banner__inner" data-stagger="90">
+      <span class="eyebrow" data-reveal="fade">{{ 'collections.general.collection' | t }}</span>
+      <h1 class="display-lg" data-split data-reveal="lines">{{ collection.title | escape }}</h1>
+      {%- if section.settings.show_description and collection.description != blank -%}
+        <div class="collection-banner__desc" data-reveal="">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection banner",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show collection image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

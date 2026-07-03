@@ -1,0 +1,160 @@
+{%- assign product = section.settings.product -%}
+
+<section class="section limited">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="container">
+    <div class="limited__grid">
+      <div class="limited__media-wrap" data-parallax="0.14">
+        <div class="limited__halo" aria-hidden="true"></div>
+        <div class="media limited__media media--hover-zoom glow-ring" data-reveal="clip" data-tilt data-tilt-max="5">
+          <div data-tilt-inner style="height: 100%;">
+            {%- assign limited_image = section.settings.image | default: product.featured_media -%}
+            {%- if limited_image != blank -%}
+              {% render 'image', image: limited_image, sizes: '(min-width: 990px) 50vw, 100vw' %}
+            {%- else -%}
+              <div class="placeholder-media">{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+            {%- endif -%}
+          </div>
+          <span class="tilt-glare" aria-hidden="true"></span>
+        </div>
+        {%- if section.settings.badge != blank -%}
+          <span class="badge badge--accent limited__floating-badge">{{ section.settings.badge | escape }}</span>
+        {%- endif -%}
+      </div>
+
+      <div class="limited__body" data-stagger="110">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="display-lg" data-split data-reveal="lines">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="text-lead" data-reveal="">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="limited__features" role="list" data-reveal="">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>
+                {% render 'icon', name: block.settings.icon, size: 18 %}
+                {{ block.settings.text | escape }}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        <div data-reveal="">
+          {%- if product != blank -%}
+            {% render 'price', product: product, class: 'price--lg' %}
+          {%- endif -%}
+        </div>
+
+        <div class="hero__ctas" data-reveal="">
+          {%- if product != blank -%}
+            <a href="{{ product.url }}" class="btn btn--primary" data-magnetic data-magnetic-strength="0.15">
+              <span data-magnetic-inner>{{ section.settings.cta_label | default: product.title | escape }}</span>
+            </a>
+          {%- elsif section.settings.cta_label != blank -%}
+            <a href="{{ section.settings.cta_link }}" class="btn btn--primary" data-magnetic data-magnetic-strength="0.15">
+              <span data-magnetic-inner>{{ section.settings.cta_label | escape }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Limited edition",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Custom image",
+      "info": "Overrides the product image."
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Floating badge",
+      "default": "Only 500 made"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Limited edition"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "The final kit"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>A numbered collector's jersey celebrating the tournament's greatest night. Once it's gone, it's gone.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Claim yours"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link",
+      "info": "Used when no product is selected."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "trophy", "label": "Trophy" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "check"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Individually numbered"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [
+    {
+      "name": "Limited edition",
+      "blocks": [
+        { "type": "feature" },
+        { "type": "feature", "settings": { "icon": "shield", "text": "Certificate of authenticity" } },
+        { "type": "feature", "settings": { "icon": "truck", "text": "Priority worldwide shipping" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

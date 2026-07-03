@@ -1,0 +1,89 @@
+<section class="account-shell">
+  <div class="container">
+    <a href="{{ routes.account_url }}" class="back-link">
+      {% render 'icon', name: 'chevron-left', size: 14 %}
+      {{ 'customer.account.back' | t }}
+    </a>
+
+    <div class="utility-hero" style="padding-block: var(--space-5);" data-stagger="100">
+      <h1 class="display-lg" data-split data-reveal="lines">{{ 'customer.addresses.title' | t }}</h1>
+      <button type="button" class="btn btn--primary" data-address-toggle="AddressNew" data-reveal="">
+        {% render 'icon', name: 'plus', size: 15 %}
+        {{ 'customer.addresses.add_new' | t }}
+      </button>
+    </div>
+
+    <div id="AddressNew" class="auth-card glass-panel" hidden style="margin-block-end: 2.5rem;">
+      <h2 class="h4">{{ 'customer.addresses.add_new' | t }}</h2>
+      {%- form 'customer_address', customer.new_address -%}
+        {% render 'address-fields', form: form, id_prefix: 'AddressNew' %}
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.addresses.save' | t }}</button>
+      {%- endform -%}
+    </div>
+
+    <div class="grid grid--2" data-stagger="80">
+      {%- paginate customer.addresses by 6 -%}
+        {%- for address in customer.addresses -%}
+          <div class="address-card glass-panel" data-reveal="">
+            {%- if address == customer.default_address -%}
+              <span class="badge badge--accent">{{ 'customer.addresses.default' | t }}</span>
+            {%- endif -%}
+            {{ address | format_address }}
+            <div class="address-card__actions">
+              <button type="button" class="link-underline" data-address-toggle="AddressEdit-{{ address.id }}">
+                {{ 'customer.addresses.edit' | t }}
+              </button>
+              <button
+                type="button"
+                class="link-underline"
+                data-address-delete="{{ address.url }}"
+                data-confirm="{{ 'customer.addresses.delete_confirm' | t | escape }}"
+              >
+                {{ 'customer.addresses.delete' | t }}
+              </button>
+            </div>
+
+            <div id="AddressEdit-{{ address.id }}" hidden>
+              {%- form 'customer_address', address -%}
+                {% render 'address-fields', form: form, id_prefix: address.id %}
+                <label class="facet-checkbox">
+                  <input type="checkbox" name="address[default]" {% if address == customer.default_address %}checked{% endif %}>
+                  <span>{{ 'customer.addresses.set_default' | t }}</span>
+                </label>
+                <button type="submit" class="btn btn--primary btn--full" style="margin-block-start: 1rem;">{{ 'customer.addresses.save' | t }}</button>
+              {%- endform -%}
+            </div>
+          </div>
+        {%- endfor -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endpaginate -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('click', (e) => {
+    const toggle = e.target.closest('[data-address-toggle]');
+    if (toggle) {
+      const panel = document.getElementById(toggle.dataset.addressToggle);
+      if (panel) panel.hidden = !panel.hidden;
+      return;
+    }
+    const del = e.target.closest('[data-address-delete]');
+    if (del && window.confirm(del.dataset.confirm)) {
+      const form = document.createElement('form');
+      form.method = 'post';
+      form.action = del.dataset.addressDelete;
+      form.innerHTML = '<input type="hidden" name="_method" value="delete">';
+      document.body.appendChild(form);
+      form.submit();
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Addresses",
+  "settings": []
+}
+{% endschema %}

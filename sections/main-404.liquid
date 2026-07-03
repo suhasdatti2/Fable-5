@@ -1,0 +1,21 @@
+<section class="section">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="container utility-hero" data-stagger="110">
+    <span class="error-code" data-reveal="scale" aria-hidden="true">404</span>
+    <h1 class="h2" data-split data-reveal="lines">{{ 'general.404.title' | t }}</h1>
+    <p class="text-lead" data-reveal="">{{ 'general.404.subtext' | t }}</p>
+    <div class="hero__ctas" data-reveal="">
+      <a href="{{ routes.root_url }}" class="btn btn--primary" data-magnetic data-magnetic-strength="0.15">
+        <span data-magnetic-inner>{{ 'general.404.home' | t }}</span>
+      </a>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--outline">{{ 'general.continue_shopping' | t }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": []
+}
+{% endschema %}

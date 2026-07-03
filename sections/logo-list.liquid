@@ -1,0 +1,80 @@
+<section class="logos marquee" data-marquee data-marquee-speed="{{ section.settings.speed }}" data-marquee-pause>
+  <div class="marquee__track" data-marquee-track>
+    {%- for block in section.blocks -%}
+      <span class="marquee__item" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}
+          <a href="{{ block.settings.link }}" aria-label="{{ block.settings.name | escape }}">
+            {%- if block.settings.logo != blank -%}
+              {% render 'image', image: block.settings.logo, sizes: '180px', max_width: 400 %}
+            {%- else -%}
+              <span class="logos__text-logo">{{ block.settings.name | escape }}</span>
+            {%- endif -%}
+          </a>
+        {%- else -%}
+          {%- if block.settings.logo != blank -%}
+            {% render 'image', image: block.settings.logo, sizes: '180px', max_width: 400 %}
+          {%- else -%}
+            <span class="logos__text-logo">{{ block.settings.name | escape }}</span>
+          {%- endif -%}
+        {%- endif -%}
+      </span>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Scrolling logos",
+  "settings": [
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed",
+      "min": 20,
+      "max": 120,
+      "step": 10,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Logo image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "info": "Shown as text when no image is set.",
+          "default": "Federation"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Scrolling logos",
+      "blocks": [
+        { "type": "logo", "settings": { "name": "CONMEBOL" } },
+        { "type": "logo", "settings": { "name": "UEFA" } },
+        { "type": "logo", "settings": { "name": "CONCACAF" } },
+        { "type": "logo", "settings": { "name": "CAF" } },
+        { "type": "logo", "settings": { "name": "AFC" } },
+        { "type": "logo", "settings": { "name": "OFC" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

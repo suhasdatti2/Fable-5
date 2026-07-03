@@ -1,0 +1,108 @@
+{%- comment -%}
+  Premium product card with hover states, tilt, badges, wishlist,
+  quick add / quick view.
+  Usage: {% render 'product-card', product: product, index: forloop.index0, sizes: '(min-width: 990px) 25vw, 50vw' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign loading = loading | default: 'lazy'
+  assign on_sale = false
+  if product.compare_at_price > product.price
+    assign on_sale = true
+  endif
+  assign tilt_enabled = false
+  if settings.card_hover == 'tilt'
+    assign tilt_enabled = true
+  endif
+-%}
+
+<article class="product-card" data-reveal="" {% if index %}data-reveal-delay="{{ index | times: 60 | at_most: 360 }}"{% endif %}>
+  <div
+    class="product-card__media-wrap"
+    {% if tilt_enabled %}data-tilt data-tilt-max="7"{% endif %}
+  >
+    <div class="media product-card__media" {% if tilt_enabled %}data-tilt-inner{% endif %}>
+      {%- if product.featured_media -%}
+        {% render 'image',
+          image: product.featured_media,
+          sizes: sizes,
+          loading: loading,
+          class: 'product-card__img product-card__img--primary',
+          attrs: 'data-card-img'
+        %}
+      {%- else -%}
+        <div class="placeholder-media">{{ 'product-apparel-2' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+      {%- endif -%}
+      {%- if product.media[1] -%}
+        {% render 'image',
+          image: product.media[1],
+          sizes: sizes,
+          loading: 'lazy',
+          class: 'product-card__img product-card__img--secondary'
+        %}
+      {%- endif -%}
+      {%- if tilt_enabled -%}<span class="tilt-glare" aria-hidden="true"></span>{%- endif -%}
+    </div>
+
+    <div class="product-card__badges">
+      {%- unless product.available -%}
+        <span class="badge badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- else -%}
+        {%- if on_sale -%}
+          {%- assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round -%}
+          <span class="badge badge--sale">-{{ discount }}%</span>
+        {%- endif -%}
+        {%- if product.tags contains 'limited' -%}
+          <span class="badge badge--accent">{{ 'products.product.limited' | t }}</span>
+        {%- endif -%}
+        {%- if product.tags contains 'new' -%}
+          <span class="badge badge--glass">{{ 'products.product.new' | t }}</span>
+        {%- endif -%}
+      {%- endunless -%}
+    </div>
+
+    {%- if settings.enable_wishlist -%}
+      <wishlist-button data-handle="{{ product.handle }}">
+        <button type="button" class="product-card__wishlist" aria-pressed="false" aria-label="{{ 'general.wishlist.add' | t }}">
+          <span data-heart-off>{% render 'icon', name: 'heart', size: 17 %}</span>
+          <span data-heart-on hidden>{% render 'icon', name: 'heart-filled', size: 17 %}</span>
+        </button>
+      </wishlist-button>
+    {%- endif -%}
+
+    {%- if settings.enable_quick_add and product.available -%}
+      <div class="product-card__actions">
+        {%- if product.variants.size == 1 and product.selling_plan_groups.size == 0 -%}
+          <button
+            type="button"
+            class="btn btn--glass btn--sm btn--full"
+            data-quick-add="{{ product.selected_or_first_available_variant.id }}"
+          >
+            {% render 'icon', name: 'plus', size: 15 %}
+            {{ 'products.product.quick_add' | t }}
+          </button>
+        {%- elsif settings.enable_quick_view -%}
+          <button
+            type="button"
+            class="btn btn--glass btn--sm btn--full"
+            data-quick-view="{{ product.url }}"
+          >
+            {% render 'icon', name: 'zoom', size: 15 %}
+            {{ 'products.product.quick_view' | t }}
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  <div class="product-card__info">
+    {%- if settings.show_vendor and product.vendor != blank -%}
+      <span class="product-card__vendor">{{ product.vendor }}</span>
+    {%- endif -%}
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title | escape }}</a>
+    </h3>
+    {% render 'price', product: product %}
+  </div>
+</article>

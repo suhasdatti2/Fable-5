@@ -1,0 +1,123 @@
+<section class="players" data-h-scroll>
+  <div class="h-scroll__sticky">
+    <div class="h-scroll__track" data-h-track>
+      <div class="players__title-block">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="display-lg" data-split data-reveal="lines">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <div class="text-soft" data-reveal="">{{ section.settings.description }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        <a
+          href="{{ block.settings.link | default: '#' }}"
+          class="player-card"
+          {{ block.shopify_attributes }}
+        >
+          <div class="player-card__img">
+            {%- if block.settings.image != blank -%}
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 420px, 78vw' %}
+            {%- else -%}
+              <div class="placeholder-media">{{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.number != blank -%}
+            <span class="player-card__number" aria-hidden="true">{{ block.settings.number | escape }}</span>
+          {%- endif -%}
+          <div class="player-card__body">
+            <span class="player-card__name">{{ block.settings.name | escape }}</span>
+            <span class="player-card__meta">
+              {{ block.settings.team | escape }}
+              {%- if block.settings.position != blank %} &middot; {{ block.settings.position | escape }}{% endif -%}
+            </span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured players",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Icons of the game"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured players"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Keep scrolling — the squad moves with you.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "player",
+      "name": "Player",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Player name"
+        },
+        {
+          "type": "text",
+          "id": "number",
+          "label": "Shirt number",
+          "default": "10"
+        },
+        {
+          "type": "text",
+          "id": "team",
+          "label": "Team",
+          "default": "National team"
+        },
+        {
+          "type": "text",
+          "id": "position",
+          "label": "Position",
+          "default": "Forward"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "Featured players",
+      "blocks": [
+        { "type": "player" },
+        { "type": "player", "settings": { "number": "7" } },
+        { "type": "player", "settings": { "number": "9" } },
+        { "type": "player", "settings": { "number": "11" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

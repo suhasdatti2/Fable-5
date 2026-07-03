@@ -1,0 +1,76 @@
+<section class="section" style="padding-block-start: calc(var(--section-space) * 0.5);">
+  <div class="container container--wide">
+    <div class="utility-hero" data-stagger="100">
+      <span class="eyebrow eyebrow--plain" data-reveal="fade">{{ 'general.search.search' | t }}</span>
+      {%- if search.performed -%}
+        <h1 class="display-lg" data-split data-reveal="lines">&ldquo;{{ search.terms | escape }}&rdquo;</h1>
+        <p class="text-soft" data-reveal="fade" role="status">{{ 'search.results_with_count' | t: count: search.results_count }}</p>
+      {%- else -%}
+        <h1 class="display-lg" data-split data-reveal="lines">{{ 'search.title' | t }}</h1>
+      {%- endif -%}
+
+      <form action="{{ routes.search_url }}" method="get" role="search" class="newsletter__form" data-reveal="">
+        <div class="inline-field">
+          <input
+            type="search"
+            name="q"
+            class="input"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'general.search.placeholder' | t }}"
+            aria-label="{{ 'general.search.search' | t }}"
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="submit" class="btn btn--primary">{{ 'general.search.search' | t }}</button>
+        </div>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      <div data-collection-region data-section-id="{{ section.id }}">
+        {%- paginate search.results by 24 -%}
+          {%- if search.results.size == 0 -%}
+            <div class="collection-empty">
+              <h2 class="h3">{{ 'general.search.no_results' | t: terms: search.terms }}</h2>
+              <a href="{{ routes.all_products_collection_url }}" class="btn btn--outline">{{ 'general.continue_shopping' | t }}</a>
+            </div>
+          {%- else -%}
+            <div class="product-grid" data-product-grid data-stagger="50" style="--grid-cols: 4;">
+              {%- for item in search.results -%}
+                {%- case item.object_type -%}
+                  {%- when 'product' -%}
+                    {% render 'product-card', product: item, index: forloop.index0 %}
+                  {%- when 'article' -%}
+                    <article class="article-card" data-reveal="">
+                      <a href="{{ item.url }}" class="media article-card__media media--hover-zoom">
+                        {%- if item.image -%}
+                          {% render 'image', image: item.image, sizes: '(min-width: 990px) 25vw, 50vw' %}
+                        {%- else -%}
+                          <div class="placeholder-media">{{ 'image' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+                        {%- endif -%}
+                      </a>
+                      <span class="article-card__meta"><span>{{ 'blogs.article.label' | t }}</span></span>
+                      <h2 class="article-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+                    </article>
+                  {%- when 'page' -%}
+                    <article class="article-card" data-reveal="">
+                      <span class="article-card__meta"><span>{{ 'general.search.page_label' | t }}</span></span>
+                      <h2 class="article-card__title"><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+                      <p class="article-card__excerpt">{{ item.content | strip_html | truncate: 120 }}</p>
+                    </article>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+            {% render 'pagination', paginate: paginate %}
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": []
+}
+{% endschema %}

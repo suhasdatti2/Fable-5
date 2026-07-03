@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {}
+    },
+    "rail": {
+      "type": "horizontal-products",
+      "settings": {
+        "eyebrow": "Back in play",
+        "title": "Shop the kits"
+      }
+    }
+  },
+  "order": ["main", "rail"]
+}

@@ -1,0 +1,61 @@
+{%- comment -%}
+  Rendered via the Section Rendering API by predictive-search in theme.js.
+  Endpoint: {{ routes.predictive_search_url }}?q=...&section_id=predictive-search
+{%- endcomment -%}
+
+<div data-predictive-results>
+  {%- if predictive_search.performed -%}
+    <div class="predictive-results__grid">
+      <div>
+        {%- if predictive_search.resources.queries.size > 0 or predictive_search.resources.collections.size > 0 -%}
+          <p class="predictive-results__heading">{{ 'general.search.suggestions' | t }}</p>
+          <ul class="predictive-results__queries" role="list">
+            {%- for query in predictive_search.resources.queries -%}
+              <li>
+                <a href="{{ query.url }}" class="predictive-results__query">
+                  {% render 'icon', name: 'search', size: 14 %}
+                  {{ query.styled_text }}
+                </a>
+              </li>
+            {%- endfor -%}
+            {%- for collection in predictive_search.resources.collections -%}
+              <li>
+                <a href="{{ collection.url }}" class="predictive-results__query">
+                  {% render 'icon', name: 'arrow-up-right', size: 14 %}
+                  {{ collection.title | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div>
+        {%- if predictive_search.resources.products.size > 0 -%}
+          <p class="predictive-results__heading">{{ 'general.search.products' | t }}</p>
+          <div class="predictive-results__products">
+            {%- for product in predictive_search.resources.products limit: 4 -%}
+              <a href="{{ product.url }}" class="predictive-item">
+                <span class="media media--hover-zoom">
+                  {%- if product.featured_media -%}
+                    {% render 'image', image: product.featured_media, sizes: '(min-width: 750px) 15vw, 40vw', max_width: 600 %}
+                  {%- endif -%}
+                </span>
+                <span class="predictive-item__title">{{ product.title | escape }}</span>
+                {% render 'price', product: product %}
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <p class="text-soft">{{ 'general.search.no_results' | t: terms: predictive_search.terms }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Predictive search"
+}
+{% endschema %}

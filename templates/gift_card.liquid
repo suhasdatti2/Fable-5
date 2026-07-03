@@ -1,0 +1,80 @@
+{% layout none %}
+
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="origin">
+    {%- assign gift_card_value = gift_card.initial_value | money -%}
+    <title>{{ 'gift_cards.issued.title' | t: value: gift_card_value, shop: shop.name }}</title>
+    <meta name="description" content="{{ 'gift_cards.issued.subtext' | t }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {% style %}
+      {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+      {{ settings.type_body_font | font_face: font_display: 'swap' }}
+    {% endstyle %}
+
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'components.css' | asset_url | stylesheet_tag }}
+    {{ 'sections.css' | asset_url | stylesheet_tag }}
+  </head>
+
+  <body class="template-giftcard gradient-body">
+    <main class="gift-card-page">
+      <div class="ambient-bg" aria-hidden="true"></div>
+      <div class="gift-card glass-panel">
+        <span class="eyebrow eyebrow--plain">{{ shop.name }}</span>
+        <h1 class="h2">{{ 'gift_cards.issued.heading' | t }}</h1>
+
+        <p class="gift-card__amount">{{ gift_card.initial_value | money }}</p>
+
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="badge badge--soldout">{{ 'gift_cards.issued.expired' | t }}</p>
+        {%- elsif gift_card.balance != gift_card.initial_value -%}
+          <p class="text-soft">{{ 'gift_cards.issued.remaining_html' | t: balance: gift_card.balance | money }}</p>
+        {%- endif -%}
+
+        <div>
+          <p class="text-soft" style="margin-block-end: 0.6rem;">{{ 'gift_cards.issued.redeem' | t }}</p>
+          <code class="gift-card__code" id="GiftCardCode">{{ gift_card.code | format_code }}</code>
+        </div>
+
+        <div class="gift-card__qr" data-identifier="{{ gift_card.qr_identifier }}" id="GiftCardQr"></div>
+
+        <div class="hero__ctas" style="justify-content: center;">
+          <a href="{{ shop.url }}" class="btn btn--primary" target="_blank" rel="noopener">
+            {{ 'gift_cards.issued.shop_link' | t }}
+          </a>
+          <button type="button" class="btn btn--outline" onclick="window.print();">
+            {{ 'gift_cards.issued.print' | t }}
+          </button>
+        </div>
+
+        {%- if gift_card.pass_url -%}
+          <a href="{{ gift_card.pass_url }}" class="link-underline">{{ 'gift_cards.issued.add_to_apple_wallet' | t }}</a>
+        {%- endif -%}
+      </div>
+    </main>
+
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        const qr = document.getElementById('GiftCardQr');
+        if (qr && window.QRCode) {
+          new QRCode(qr, {
+            text: qr.dataset.identifier,
+            width: 120,
+            height: 120
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,163 @@
+<section
+  class="hero{% if section.settings.height == 'short' %} hero--short{% endif %}"
+  data-progress
+  data-mouse-parallax
+>
+  <div class="hero__bg media" data-zoom>
+    {%- if section.settings.video != blank -%}
+      {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, controls: false, preload: 'metadata' }}
+    {%- elsif section.settings.image != blank -%}
+      {% render 'image',
+        image: section.settings.image,
+        sizes: '100vw',
+        loading: 'eager',
+        fetchpriority: 'high'
+      %}
+    {%- else -%}
+      <div class="placeholder-media">{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+    {%- endif -%}
+  </div>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="pitch-lines" aria-hidden="true"></div>
+
+  {%- if section.settings.jersey_image != blank -%}
+    <div class="hero__jersey" data-mouse-depth="26" data-parallax="-0.18" aria-hidden="true">
+      {% render 'image',
+        image: section.settings.jersey_image,
+        sizes: '(min-width: 990px) 620px, 70vw',
+        loading: 'eager'
+      %}
+    </div>
+  {%- endif -%}
+
+  <div class="container container--wide hero__inner">
+    <div class="hero__eyebrow-row" data-reveal="fade">
+      {%- if section.settings.badge != blank -%}
+        <span class="badge badge--glass">{{ section.settings.badge | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="eyebrow">{{ section.settings.eyebrow | escape }}</span>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.title != blank -%}
+      <h1 class="display-xl hero__title" data-split data-reveal="lines">{{ section.settings.title | escape }}</h1>
+    {%- endif -%}
+
+    {%- if section.settings.subtext != blank -%}
+      <p class="hero__sub" data-reveal="" data-reveal-delay="250">{{ section.settings.subtext | escape }}</p>
+    {%- endif -%}
+
+    <div class="hero__ctas" data-reveal="" data-reveal-delay="380">
+      {%- if section.settings.cta_primary_label != blank -%}
+        <a href="{{ section.settings.cta_primary_link }}" class="btn btn--primary" data-magnetic data-magnetic-strength="0.18">
+          <span data-magnetic-inner>{{ section.settings.cta_primary_label | escape }}</span>
+        </a>
+      {%- endif -%}
+      {%- if section.settings.cta_secondary_label != blank -%}
+        <a href="{{ section.settings.cta_secondary_link }}" class="btn btn--glass" data-magnetic data-magnetic-strength="0.18">
+          <span data-magnetic-inner>{{ section.settings.cta_secondary_label | escape }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="hero__meta" data-reveal="fade" data-reveal-delay="520">
+      <span class="hero__scroll-cue">{{ 'sections.hero.scroll_cue' | t }}</span>
+      {%- if section.settings.meta_text != blank -%}
+        <span>{{ section.settings.meta_text | escape }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cinematic hero",
+  "settings": [
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        { "value": "full", "label": "Full screen" },
+        { "value": "short", "label": "78% screen" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Background video",
+      "info": "Overrides the background image."
+    },
+    {
+      "type": "image_picker",
+      "id": "jersey_image",
+      "label": "Floating jersey image",
+      "info": "Transparent PNG recommended. Follows the cursor and parallaxes on scroll."
+    },
+    {
+      "type": "text",
+      "id": "badge",
+      "label": "Badge",
+      "default": "Official 2026"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "World Cup Collection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Wear your nation"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "Authentic World Cup jerseys for every federation. Engineered for the terraces, designed for the streets."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary button label",
+      "default": "Explore teams"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "meta_text",
+      "label": "Meta text",
+      "default": "48 nations — one trophy"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Cinematic hero"
+    }
+  ]
+}
+{% endschema %}

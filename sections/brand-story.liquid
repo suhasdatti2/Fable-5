@@ -1,0 +1,114 @@
+<section class="section story{% if section.settings.media_position == 'end' %} story--media-end{% endif %}">
+  <div class="container">
+    <div class="story__grid">
+      <div class="story__media">
+        <div class="media" data-reveal="clip" data-velocity-skew>
+          {%- if section.settings.image != blank -%}
+            {% render 'image', image: section.settings.image, sizes: '(min-width: 990px) 50vw, 100vw' %}
+          {%- else -%}
+            <div class="placeholder-media" style="aspect-ratio: 4/5;">{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.image_accent != blank -%}
+          <div class="story__media-accent" data-parallax="0.25">
+            <div class="media">
+              {% render 'image', image: section.settings.image_accent, sizes: '300px' %}
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="story__body" data-stagger="110">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="display-lg" data-split data-reveal="lines">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="text-lead rte" data-reveal="">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.signature != blank -%}
+          <p class="story__signature" data-reveal="">{{ section.settings.signature | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <div data-reveal="">
+            <a href="{{ section.settings.cta_link }}" class="link-underline">
+              {{ section.settings.cta_label | escape }}
+              {% render 'icon', name: 'arrow-right', size: 15 %}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand story",
+  "settings": [
+    {
+      "type": "select",
+      "id": "media_position",
+      "label": "Image position",
+      "options": [
+        { "value": "start", "label": "Left" },
+        { "value": "end", "label": "Right" }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Main image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_accent",
+      "label": "Accent image",
+      "info": "Small overlapping image with parallax."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Our story"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Born in the stands"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>We started as fans with a needle, a thread and an unreasonable love for the game. Today we source and craft the finest tournament jerseys on earth — every stitch an anthem.</p>"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Signature",
+      "default": "— The TIFO founders"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link label",
+      "default": "Read the full story"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand story"
+    }
+  ]
+}
+{% endschema %}

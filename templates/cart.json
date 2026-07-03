@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {}
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {
+        "eyebrow": "Forgotten something?",
+        "title": "Recently viewed"
+      }
+    }
+  },
+  "order": ["main", "recent"]
+}

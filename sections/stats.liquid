@@ -1,0 +1,107 @@
+<section class="section">
+  <div class="container container--wide">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title,
+      description: section.settings.description
+    %}
+
+    <div class="stats__grid" data-stagger="90">
+      {%- for block in section.blocks -%}
+        <div class="stat-card glass-panel" data-reveal="scale" {{ block.shopify_attributes }}>
+          <span class="stat-card__icon">{% render 'icon', name: block.settings.icon, size: 34 %}</span>
+          <span
+            class="stat-card__value"
+            data-counter-to="{{ block.settings.value | escape }}"
+            data-counter-prefix="{{ block.settings.prefix | escape }}"
+            data-counter-suffix="{{ block.settings.suffix | escape }}"
+          >
+            {{ block.settings.prefix }}{{ block.settings.value }}{{ block.settings.suffix }}
+          </span>
+          <span class="stat-card__label">{{ block.settings.label | escape }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Interactive stats",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "By the numbers"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "The world's game"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "info": "Numbers only — animates on scroll.",
+          "default": "48"
+        },
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "Prefix"
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Nations competing"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "ball", "label": "Football" },
+            { "value": "trophy", "label": "Trophy" },
+            { "value": "star", "label": "Star" },
+            { "value": "globe", "label": "Globe" },
+            { "value": "shield", "label": "Shield" }
+          ],
+          "default": "ball"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Interactive stats",
+      "blocks": [
+        { "type": "stat" },
+        { "type": "stat", "settings": { "value": "104", "label": "Matches played", "icon": "trophy" } },
+        { "type": "stat", "settings": { "value": "5", "suffix": "B", "label": "Global audience", "icon": "globe" } },
+        { "type": "stat", "settings": { "value": "1", "label": "Trophy", "icon": "star" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

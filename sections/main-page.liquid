@@ -1,0 +1,17 @@
+<section class="section" style="padding-block-start: calc(var(--section-space) * 0.5);">
+  <div class="container container--narrow">
+    <header class="utility-hero" data-stagger="100">
+      <h1 class="display-lg" data-split data-reveal="lines">{{ page.title | escape }}</h1>
+    </header>
+    <div class="rte" data-reveal="">
+      {{ page.content }}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

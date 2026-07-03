@@ -1,0 +1,75 @@
+<section class="account-shell">
+  <div class="container">
+    <div class="auth-card glass-panel" data-reveal="scale">
+      <div>
+        <span class="eyebrow">{{ 'customer.login.eyebrow' | t }}</span>
+        <h1 class="h2" style="margin-block-start: 0.3em;">{{ 'customer.login.title' | t }}</h1>
+      </div>
+
+      {%- form 'customer_login', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}
+          <div class="form-status form-status--error" role="alert">
+            {% render 'icon', name: 'error', size: 18 %}
+            <span>{{ form.errors | default_errors }}</span>
+          </div>
+        {%- endif -%}
+
+        <div class="field">
+          <label class="field__label" for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+          <input type="email" name="customer[email]" id="CustomerEmail" class="input" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+          <input type="password" name="customer[password]" id="CustomerPassword" class="input" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.login.submit' | t }}</button>
+
+        <div class="auth-card__links">
+          <a href="#recover">{{ 'customer.login.forgot_password' | t }}</a>
+          <a href="{{ routes.account_register_url }}">{{ 'customer.login.create_account' | t }}</a>
+        </div>
+      {%- endform -%}
+
+      {%- if shop.checkout.guest_login -%}
+        <hr class="divider">
+        {%- form 'guest_login' -%}
+          <button type="submit" class="btn btn--outline btn--full">{{ 'customer.login.guest_continue' | t }}</button>
+        {%- endform -%}
+      {%- endif -%}
+    </div>
+
+    <div class="auth-card glass-panel" id="recover" style="margin-block-start: 2rem;">
+      <div>
+        <h2 class="h3">{{ 'customer.recover.title' | t }}</h2>
+        <p class="text-soft">{{ 'customer.recover.subtext' | t }}</p>
+      </div>
+      {%- form 'recover_customer_password' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="form-status form-status--success" role="status">
+            {% render 'icon', name: 'success', size: 18 %}
+            {{ 'customer.recover.success' | t }}
+          </p>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div class="form-status form-status--error" role="alert">
+            {% render 'icon', name: 'error', size: 18 %}
+            <span>{{ form.errors | default_errors }}</span>
+          </div>
+        {%- endif -%}
+        <div class="field">
+          <label class="field__label" for="RecoverEmail">{{ 'customer.login.email' | t }}</label>
+          <input type="email" name="email" id="RecoverEmail" class="input" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn btn--outline btn--full">{{ 'customer.recover.submit' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Login",
+  "settings": []
+}
+{% endschema %}

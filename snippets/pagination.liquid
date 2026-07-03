@@ -1,0 +1,32 @@
+{%- comment -%}
+  Pagination controls.
+  Usage: {% render 'pagination', paginate: paginate, ajax: true %}
+  Set ajax: true inside AJAX-rendered collection regions so links are
+  intercepted by facets.js.
+{%- endcomment -%}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+    {%- if paginate.previous -%}
+      <a href="{{ paginate.previous.url }}" class="pagination__item" {% if ajax %}data-facet-link{% endif %} aria-label="{{ 'general.pagination.previous' | t }}">
+        {% render 'icon', name: 'chevron-left', size: 16 %}
+      </a>
+    {%- endif -%}
+
+    {%- for part in paginate.parts -%}
+      {%- if part.is_link -%}
+        <a href="{{ part.url }}" class="pagination__item" {% if ajax %}data-facet-link{% endif %}>{{ part.title }}</a>
+      {%- elsif part.title == paginate.current_page -%}
+        <span class="pagination__item" aria-current="page">{{ part.title }}</span>
+      {%- else -%}
+        <span class="pagination__item">{{ part.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if paginate.next -%}
+      <a href="{{ paginate.next.url }}" class="pagination__item" {% if ajax %}data-facet-link{% endif %} aria-label="{{ 'general.pagination.next' | t }}">
+        {% render 'icon', name: 'chevron-right', size: 16 %}
+      </a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

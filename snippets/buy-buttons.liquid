@@ -1,0 +1,45 @@
+{%- comment -%}
+  Product form with quantity, add-to-cart, and dynamic checkout.
+  Usage: {% render 'buy-buttons', product: product, section_id: section.id, show_quantity: true, show_dynamic: true, main: true %}
+{%- endcomment -%}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section_id
+-%}
+
+<product-form {% if main %}data-main-product-form{% endif %}>
+  {%- form 'product', product, id: form_id, class: 'product__buy', novalidate: 'novalidate' -%}
+    <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+    <div class="product__buy-row">
+      {%- if show_quantity -%}
+        {% render 'quantity-input', id: form_id | append: '-qty', name: 'quantity', value: 1, min: 1 %}
+      {%- endif -%}
+
+      <button
+        type="submit"
+        name="add"
+        class="btn btn--primary"
+        data-atc-button
+        data-magnetic
+        data-magnetic-strength="0.1"
+        {% if current_variant.available == false %}aria-disabled="true"{% endif %}
+      >
+        <span data-magnetic-inner>
+          <span data-atc-text>
+            {%- if current_variant.available -%}
+              {{ 'products.product.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.product.sold_out' | t }}
+            {%- endif -%}
+          </span>
+        </span>
+      </button>
+    </div>
+
+    {%- if show_dynamic -%}
+      {{ form | payment_button }}
+    {%- endif -%}
+  {%- endform -%}
+</product-form>

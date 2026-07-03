@@ -1,0 +1,50 @@
+{%- comment -%}
+  Price display for products and variants.
+  Usage: {% render 'price', product: product, use_variant: true, class: 'price--lg' %}
+{%- endcomment -%}
+
+{%- liquid
+  if use_variant and product.selected_or_first_available_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign price = target.price | default: 0
+  assign compare_at = target.compare_at_price
+  assign on_sale = false
+  if compare_at > price
+    assign on_sale = true
+  endif
+
+  if settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+    assign money_compare = compare_at | money_with_currency
+  else
+    assign money_price = price | money
+    assign money_compare = compare_at | money
+  endif
+-%}
+
+<div class="price {{ class }}{% if on_sale %} price--sale{% endif %}" data-price>
+  {%- if product.price_varies and use_variant != true -%}
+    <span class="price__current">{{ 'products.product.from_price_html' | t: price: money_price }}</span>
+  {%- else -%}
+    <span class="price__current">{{ money_price }}</span>
+  {%- endif -%}
+  {%- if on_sale -%}
+    <s class="price__compare">
+      <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+      {{ money_compare }}
+    </s>
+  {%- endif -%}
+  {%- if target.unit_price_measurement -%}
+    <span class="price__unit">
+      {{ target.unit_price | money }} /
+      {%- if target.unit_price_measurement.reference_value != 1 -%}
+        {{ target.unit_price_measurement.reference_value }}
+      {%- endif -%}
+      {{ target.unit_price_measurement.reference_unit }}
+    </span>
+  {%- endif -%}
+</div>

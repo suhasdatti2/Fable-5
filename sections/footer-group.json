@@ -1,0 +1,35 @@
+{
+  "name": "Footer group",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "menu-1": {
+          "type": "menu",
+          "settings": {
+            "heading": "Shop",
+            "menu": "main-menu"
+          }
+        },
+        "menu-2": {
+          "type": "menu",
+          "settings": {
+            "heading": "Support",
+            "menu": "footer"
+          }
+        },
+        "text-1": {
+          "type": "text",
+          "settings": {
+            "heading": "Promise",
+            "text": "<p>Official licensed jerseys. Worldwide express delivery. Easy 30-day returns.</p>"
+          }
+        }
+      },
+      "block_order": ["menu-1", "menu-2", "text-1"],
+      "settings": {}
+    }
+  },
+  "order": ["footer"]
+}

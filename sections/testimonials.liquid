@@ -1,0 +1,119 @@
+<section class="section">
+  <div class="container container--wide">
+    <div class="section-header">
+      <div class="section-header__block" data-stagger="90">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="h2" data-split data-reveal="lines">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+      </div>
+      <slider-buttons data-target="TestimonialsRail-{{ section.id }}" data-reveal="fade">
+        <button type="button" class="icon-btn" data-dir="prev" aria-label="{{ 'general.slider.previous' | t }}">
+          {% render 'icon', name: 'chevron-left', size: 18 %}
+        </button>
+        <button type="button" class="icon-btn" data-dir="next" aria-label="{{ 'general.slider.next' | t }}">
+          {% render 'icon', name: 'chevron-right', size: 18 %}
+        </button>
+      </slider-buttons>
+    </div>
+
+    <div class="testimonials__rail" id="TestimonialsRail-{{ section.id }}" data-stagger="80">
+      {%- for block in section.blocks -%}
+        <figure class="testimonial glass-panel" data-reveal="" {{ block.shopify_attributes }}>
+          <div>
+            <div class="testimonial__stars" aria-label="{{ block.settings.stars }}/5">
+              {%- for i in (1..block.settings.stars) -%}
+                {% render 'icon', name: 'star', size: 15 %}
+              {%- endfor -%}
+            </div>
+            <blockquote class="testimonial__quote">{{ block.settings.quote | escape }}</blockquote>
+          </div>
+          <figcaption class="testimonial__author">
+            {%- if block.settings.avatar != blank -%}
+              <span class="testimonial__avatar">
+                {% render 'image', image: block.settings.avatar, sizes: '46px', max_width: 120 %}
+              </span>
+            {%- endif -%}
+            <span>
+              <span class="testimonial__name">{{ block.settings.name | escape }}</span><br>
+              <span class="testimonial__role">{{ block.settings.role | escape }}</span>
+            </span>
+          </figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "From the terraces"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Fans first"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "range",
+          "id": "stars",
+          "label": "Rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Quote",
+          "default": "The fabric, the fit, the crest — indistinguishable from what the players wore in the final. Fastest shipping I've had from any store."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Alex M."
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role / location",
+          "default": "Verified buyer — London"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "Avatar"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial", "settings": { "name": "Sofia R.", "role": "Verified buyer — Buenos Aires" } },
+        { "type": "testimonial", "settings": { "name": "Kenji T.", "role": "Verified buyer — Tokyo" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

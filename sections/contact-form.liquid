@@ -1,0 +1,89 @@
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div data-stagger="100">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        <h1 class="display-lg" data-split data-reveal="lines" style="margin-block: 0.4em;">{{ section.settings.title | escape }}</h1>
+        {%- if section.settings.text != blank -%}
+          <div class="text-lead rte" data-reveal="">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+
+      <div data-reveal="" data-reveal-delay="150">
+        {%- form 'contact', class: 'contact-form' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-status form-status--success" role="status">
+              {% render 'icon', name: 'success', size: 18 %}
+              {{ 'contact.form.success' | t }}
+            </p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="form-status form-status--error" role="alert">
+              {% render 'icon', name: 'error', size: 18 %}
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="contact-form__row">
+            <div class="field">
+              <label class="field__label" for="ContactName">{{ 'contact.form.name' | t }}</label>
+              <input type="text" name="contact[name]" id="ContactName" class="input" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="ContactEmail">{{ 'contact.form.email' | t }}</label>
+              <input type="email" name="contact[email]" id="ContactEmail" class="input" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="ContactSubject">{{ 'contact.form.subject' | t }}</label>
+            <input type="text" name="contact[subject]" id="ContactSubject" class="input">
+          </div>
+          <div class="field">
+            <label class="field__label" for="ContactBody">{{ 'contact.form.message' | t }}</label>
+            <textarea name="contact[body]" id="ContactBody" class="textarea" required>{{ form.body }}</textarea>
+          </div>
+          <button type="submit" class="btn btn--primary" data-magnetic data-magnetic-strength="0.12">
+            <span data-magnetic-inner>{{ 'contact.form.send' | t }}</span>
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Support"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Talk to the squad"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Sizing, shipping, kit authenticity — we answer everything within 24 hours, seven days a week.</p>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact form"
+    }
+  ]
+}
+{% endschema %}

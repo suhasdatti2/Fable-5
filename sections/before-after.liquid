@@ -1,0 +1,96 @@
+<section class="section">
+  <div class="container">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title,
+      description: section.settings.description,
+      center: true
+    %}
+
+    <before-after-slider
+      class="before-after"
+      data-reveal="clip"
+      tabindex="0"
+      role="slider"
+      aria-label="{{ 'sections.before_after.label' | t }}"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="50"
+    >
+      <div class="before-after__pane before-after__pane--before">
+        {%- if section.settings.image_before != blank -%}
+          {% render 'image', image: section.settings.image_before, sizes: '100vw' %}
+        {%- else -%}
+          <div class="placeholder-media" style="height:100%;">{{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+        {%- endif -%}
+      </div>
+      <div class="before-after__pane before-after__pane--after">
+        {%- if section.settings.image_after != blank -%}
+          {% render 'image', image: section.settings.image_after, sizes: '100vw' %}
+        {%- else -%}
+          <div class="placeholder-media" style="height:100%;">{{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+        {%- endif -%}
+      </div>
+      <div class="before-after__handle" aria-hidden="true"></div>
+      {%- if section.settings.label_before != blank -%}
+        <span class="badge badge--glass before-after__tag before-after__tag--before">{{ section.settings.label_before | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.label_after != blank -%}
+        <span class="badge badge--glass before-after__tag before-after__tag--after">{{ section.settings.label_after | escape }}</span>
+      {%- endif -%}
+    </before-after-slider>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Before / after",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Then vs now"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Retro to remix"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Drag to compare the 1994 original with the 2026 reissue.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "Before image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "After image"
+    },
+    {
+      "type": "text",
+      "id": "label_before",
+      "label": "Before label",
+      "default": "1994"
+    },
+    {
+      "type": "text",
+      "id": "label_after",
+      "label": "After label",
+      "default": "2026"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before / after"
+    }
+  ]
+}
+{% endschema %}

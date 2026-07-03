@@ -1,0 +1,45 @@
+{%- comment -%}
+  Variant option picker (pill radios), JSON-driven for client-side updates.
+  Usage: {% render 'variant-picker', product: product, section_id: section.id, update_url: true %}
+{%- endcomment -%}
+
+{%- unless product.has_only_default_variant -%}
+  <variant-picker
+    class="variant-picker"
+    data-section-id="{{ section_id }}"
+    data-update-url="{{ update_url | default: false }}"
+    data-option-count="{{ product.options_with_values.size }}"
+  >
+    {%- for option in product.options_with_values -%}
+      {%- assign option_index = forloop.index0 -%}
+      <fieldset class="variant-picker__group">
+        <legend class="visually-hidden">{{ option.name | escape }}</legend>
+        <div class="variant-picker__label" aria-hidden="true">
+          <span>{{ option.name | escape }}</span>
+          <span class="variant-picker__label-value" data-option-value-label>{{ option.selected_value }}</span>
+        </div>
+        <div class="variant-picker__options">
+          {%- for value in option.values -%}
+            <span
+              class="variant-option"
+              data-option-index="{{ option_index }}"
+              data-option-value="{{ value | escape }}"
+            >
+              <input
+                type="radio"
+                id="Option-{{ section_id }}-{{ option_index }}-{{ forloop.index0 }}"
+                name="{{ section_id }}-option-{{ option_index | plus: 1 }}"
+                value="{{ value | escape }}"
+                {% if option.selected_value == value %}checked{% endif %}
+              >
+              <label class="variant-option__label" for="Option-{{ section_id }}-{{ option_index }}-{{ forloop.index0 }}">
+                {{ value | escape }}
+              </label>
+            </span>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+    <script type="application/json" data-variants>{{ product.variants | json }}</script>
+  </variant-picker>
+{%- endunless -%}

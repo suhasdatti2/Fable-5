@@ -1,0 +1,43 @@
+{%- comment -%} Social icon row driven by theme settings. {%- endcomment -%}
+<ul class="social-icons" role="list">
+  {%- if settings.social_instagram_link != blank -%}
+    <li>
+      <a href="{{ settings.social_instagram_link }}" class="icon-btn" target="_blank" rel="noopener" aria-describedby="a11y-new-window-message">
+        {% render 'icon', name: 'instagram', size: 18 %}
+        <span class="visually-hidden">Instagram</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_twitter_link != blank -%}
+    <li>
+      <a href="{{ settings.social_twitter_link }}" class="icon-btn" target="_blank" rel="noopener" aria-describedby="a11y-new-window-message">
+        {% render 'icon', name: 'twitter', size: 18 %}
+        <span class="visually-hidden">X / Twitter</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_tiktok_link != blank -%}
+    <li>
+      <a href="{{ settings.social_tiktok_link }}" class="icon-btn" target="_blank" rel="noopener" aria-describedby="a11y-new-window-message">
+        {% render 'icon', name: 'tiktok', size: 18 %}
+        <span class="visually-hidden">TikTok</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_youtube_link != blank -%}
+    <li>
+      <a href="{{ settings.social_youtube_link }}" class="icon-btn" target="_blank" rel="noopener" aria-describedby="a11y-new-window-message">
+        {% render 'icon', name: 'youtube', size: 18 %}
+        <span class="visually-hidden">YouTube</span>
+      </a>
+    </li>
+  {%- endif -%}
+  {%- if settings.social_facebook_link != blank -%}
+    <li>
+      <a href="{{ settings.social_facebook_link }}" class="icon-btn" target="_blank" rel="noopener" aria-describedby="a11y-new-window-message">
+        {% render 'icon', name: 'facebook', size: 18 %}
+        <span class="visually-hidden">Facebook</span>
+      </a>
+    </li>
+  {%- endif -%}
+</ul>

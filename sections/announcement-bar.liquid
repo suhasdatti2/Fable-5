@@ -1,0 +1,98 @@
+{%- if section.blocks.size > 0 -%}
+  {%- if section.settings.style == 'ticker' -%}
+    <div class="announcement-bar announcement-bar--ticker marquee" data-marquee data-marquee-speed="{{ section.settings.ticker_speed }}">
+      <div class="marquee__track" data-marquee-track>
+        {%- for block in section.blocks -%}
+          <span class="marquee__item" {{ block.shopify_attributes }}>
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+            {%- else -%}
+              {{ block.settings.text | escape }}
+            {%- endif -%}
+            <span aria-hidden="true">&nbsp;&nbsp;&bull;&nbsp;&nbsp;</span>
+          </span>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- else -%}
+    <announcement-rotator class="announcement-bar" data-interval="{{ section.settings.rotate_interval | times: 1000 }}">
+      <div class="announcement-bar__inner">
+        <div class="announcement-bar__slides">
+          {%- for block in section.blocks -%}
+            <p class="announcement-bar__slide{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+              {%- if block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+              {%- else -%}
+                {{ block.settings.text | escape }}
+              {%- endif -%}
+            </p>
+          {%- endfor -%}
+        </div>
+      </div>
+    </announcement-rotator>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "rotate", "label": "Rotating messages" },
+        { "value": "ticker", "label": "Infinite ticker" }
+      ],
+      "default": "rotate"
+    },
+    {
+      "type": "range",
+      "id": "rotate_interval",
+      "label": "Rotation interval",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "ticker_speed",
+      "label": "Ticker speed",
+      "min": 20,
+      "max": 160,
+      "step": 10,
+      "unit": "px",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free worldwide shipping on orders over $100"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Announcement bar",
+      "blocks": [{ "type": "message" }]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,39 @@
+<section class="account-shell">
+  <div class="container">
+    <div class="auth-card glass-panel" data-reveal="scale">
+      <div>
+        <span class="eyebrow">{{ 'customer.account.eyebrow' | t }}</span>
+        <h1 class="h2" style="margin-block-start: 0.3em;">{{ 'customer.activate_account.title' | t }}</h1>
+        <p class="text-soft">{{ 'customer.activate_account.subtext' | t }}</p>
+      </div>
+
+      {%- form 'activate_customer_password' -%}
+        {%- if form.errors -%}
+          <div class="form-status form-status--error" role="alert">
+            {% render 'icon', name: 'error', size: 18 %}
+            <span>{{ form.errors | default_errors }}</span>
+          </div>
+        {%- endif -%}
+
+        <div class="field">
+          <label class="field__label" for="ActivatePassword">{{ 'customer.activate_account.password' | t }}</label>
+          <input type="password" name="customer[password]" id="ActivatePassword" class="input" autocomplete="new-password" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="ActivatePasswordConfirm">{{ 'customer.activate_account.password_confirm' | t }}</label>
+          <input type="password" name="customer[password_confirmation]" id="ActivatePasswordConfirm" class="input" autocomplete="new-password" required>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--full">{{ 'customer.activate_account.submit' | t }}</button>
+        <button type="submit" class="btn btn--outline btn--full" name="decline">{{ 'customer.activate_account.decline' | t }}</button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Activate account",
+  "settings": []
+}
+{% endschema %}

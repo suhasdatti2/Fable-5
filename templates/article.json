@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {}
+    },
+    "rail": {
+      "type": "horizontal-products",
+      "settings": {
+        "eyebrow": "While you're here",
+        "title": "Shop the kits"
+      }
+    }
+  },
+  "order": ["main", "rail"]
+}

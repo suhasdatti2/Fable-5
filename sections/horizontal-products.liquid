@@ -1,0 +1,87 @@
+{%- liquid
+  assign collection = collections[section.settings.collection]
+-%}
+
+<section class="section section--tight">
+  <div class="container container--wide">
+    <div class="section-header">
+      <div class="section-header__block" data-stagger="90">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="eyebrow" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="h2" data-split data-reveal="lines">{{ section.settings.title | escape }}</h2>
+        {%- endif -%}
+      </div>
+      <slider-buttons data-target="ProductRail-{{ section.id }}" data-reveal="fade">
+        <button type="button" class="icon-btn" data-dir="prev" aria-label="{{ 'general.slider.previous' | t }}">
+          {% render 'icon', name: 'chevron-left', size: 18 %}
+        </button>
+        <button type="button" class="icon-btn" data-dir="next" aria-label="{{ 'general.slider.next' | t }}">
+          {% render 'icon', name: 'chevron-right', size: 18 %}
+        </button>
+      </slider-buttons>
+    </div>
+  </div>
+
+  <div class="rail" id="ProductRail-{{ section.id }}" data-stagger="60">
+    {%- if collection != blank -%}
+      {%- for product in collection.products limit: section.settings.limit -%}
+        {% render 'product-card', product: product, index: forloop.index0, sizes: '(min-width: 750px) 24vw, 78vw' %}
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..6) -%}
+        <article class="product-card" data-reveal="">
+          <div class="product-card__media-wrap">
+            <div class="media product-card__media">
+              {{ 'product-apparel-3' | placeholder_svg_tag: 'placeholder-media__svg' }}
+            </div>
+          </div>
+          <div class="product-card__info">
+            <h3 class="product-card__title">{{ 'sections.featured_products.placeholder_title' | t }}</h3>
+            <div class="price"><span class="price__current">$120</span></div>
+          </div>
+        </article>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Horizontal products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Fresh drops"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Just landed"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 4,
+      "max": 16,
+      "step": 1,
+      "default": 10
+    }
+  ],
+  "presets": [
+    {
+      "name": "Horizontal products"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,24 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-form",
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question-1": { "type": "question", "settings": {} },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "How fast is shipping?",
+            "answer": "<p>Orders dispatch within 24 hours. Express worldwide delivery takes 2–5 business days with full tracking.</p>"
+          }
+        }
+      },
+      "block_order": ["question-1", "question-2"],
+      "settings": {}
+    }
+  },
+  "order": ["main", "faq"]
+}

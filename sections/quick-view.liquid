@@ -1,0 +1,46 @@
+{%- comment -%}
+  Compact product view fetched into <quick-view-modal> via
+  /products/<handle>?section_id=quick-view
+{%- endcomment -%}
+
+<div class="quick-view-product" data-quick-view-product data-product-scope>
+  <div class="media quick-view-product__media">
+    {%- if product.featured_media -%}
+      {% render 'image',
+        image: product.featured_media,
+        sizes: '(min-width: 750px) 480px, 100vw',
+        loading: 'eager',
+        max_width: 1200
+      %}
+    {%- endif -%}
+  </div>
+
+  <div class="quick-view-product__info">
+    {%- if settings.show_vendor and product.vendor != blank -%}
+      <span class="product-card__vendor">{{ product.vendor }}</span>
+    {%- endif -%}
+    <h2 class="h3">{{ product.title | escape }}</h2>
+
+    {% render 'price', product: product, use_variant: true, class: 'price--lg' %}
+
+    {%- if product.description != blank -%}
+      <p class="text-soft">{{ product.description | strip_html | truncate: 160 }}</p>
+    {%- endif -%}
+
+    {% render 'variant-picker', product: product, section_id: section.id, update_url: false %}
+    {% render 'buy-buttons', product: product, section_id: section.id, show_quantity: false, show_dynamic: false %}
+
+    <a href="{{ product.url }}" class="link-underline">
+      {{ 'products.quick_view.view_details' | t }}
+      {% render 'icon', name: 'arrow-right', size: 15 %}
+    </a>
+  </div>
+</div>
+
+<script src="{{ 'product.js' | asset_url }}" type="module"></script>
+
+{% schema %}
+{
+  "name": "Quick view"
+}
+{% endschema %}

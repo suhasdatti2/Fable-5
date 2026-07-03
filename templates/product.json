@@ -1,0 +1,43 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "trust-1": {
+          "type": "trust",
+          "settings": { "icon": "truck", "text": "Express worldwide shipping" }
+        },
+        "trust-2": {
+          "type": "trust",
+          "settings": { "icon": "shield", "text": "100% official licensed product" }
+        },
+        "trust-3": {
+          "type": "trust",
+          "settings": { "icon": "check", "text": "30-day easy returns" }
+        },
+        "accordion-1": {
+          "type": "accordion",
+          "settings": {}
+        },
+        "accordion-2": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Shipping & returns",
+            "content": "<p>Dispatch within 24 hours. Express delivery 2–5 business days worldwide. Free 30-day returns.</p>"
+          }
+        }
+      },
+      "block_order": ["trust-1", "trust-2", "trust-3", "accordion-1", "accordion-2"],
+      "settings": {}
+    },
+    "related": {
+      "type": "related-products",
+      "settings": {}
+    },
+    "recent": {
+      "type": "recently-viewed",
+      "settings": {}
+    }
+  },
+  "order": ["main", "related", "recent"]
+}

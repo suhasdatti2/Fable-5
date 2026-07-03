@@ -1,0 +1,80 @@
+<section class="split-showcase">
+  {%- for block in section.blocks limit: 2 -%}
+    <a href="{{ block.settings.link | default: '#' }}" class="split-showcase__pane" {{ block.shopify_attributes }}>
+      <div class="media" data-zoom>
+        {%- if block.settings.image != blank -%}
+          {% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 50vw, 100vw' %}
+        {%- else -%}
+          <div class="placeholder-media">{{ 'collection-2' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+        {%- endif -%}
+      </div>
+      <div class="split-showcase__body" data-stagger="100">
+        {%- if block.settings.eyebrow != blank -%}
+          <span class="eyebrow eyebrow--plain" data-reveal="fade">{{ block.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if block.settings.title != blank -%}
+          <h2 class="display-lg" data-split data-reveal="lines">{{ block.settings.title | escape }}</h2>
+        {%- endif -%}
+        {%- if block.settings.cta_label != blank -%}
+          <span class="link-underline" data-reveal="">
+            {{ block.settings.cta_label | escape }}
+            {% render 'icon', name: 'arrow-up-right', size: 15 %}
+          </span>
+        {%- endif -%}
+      </div>
+    </a>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Split showcase",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "pane",
+      "name": "Pane",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "Home"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "Home kits"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Link label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 2,
+  "presets": [
+    {
+      "name": "Split showcase",
+      "blocks": [
+        { "type": "pane" },
+        { "type": "pane", "settings": { "eyebrow": "Away", "title": "Away kits" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

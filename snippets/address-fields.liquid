@@ -1,0 +1,74 @@
+{%- comment -%}
+  Shared address form fields.
+  Usage: {% render 'address-fields', form: form, id_prefix: 'new' %}
+{%- endcomment -%}
+
+<div class="contact-form__row">
+  <div class="field">
+    <label class="field__label" for="AddressFirstName-{{ id_prefix }}">{{ 'customer.addresses.first_name' | t }}</label>
+    <input type="text" id="AddressFirstName-{{ id_prefix }}" class="input" name="address[first_name]" value="{{ form.first_name }}" autocomplete="given-name">
+  </div>
+  <div class="field">
+    <label class="field__label" for="AddressLastName-{{ id_prefix }}">{{ 'customer.addresses.last_name' | t }}</label>
+    <input type="text" id="AddressLastName-{{ id_prefix }}" class="input" name="address[last_name]" value="{{ form.last_name }}" autocomplete="family-name">
+  </div>
+</div>
+<div class="field">
+  <label class="field__label" for="AddressCompany-{{ id_prefix }}">{{ 'customer.addresses.company' | t }}</label>
+  <input type="text" id="AddressCompany-{{ id_prefix }}" class="input" name="address[company]" value="{{ form.company }}" autocomplete="organization">
+</div>
+<div class="field">
+  <label class="field__label" for="AddressAddress1-{{ id_prefix }}">{{ 'customer.addresses.address1' | t }}</label>
+  <input type="text" id="AddressAddress1-{{ id_prefix }}" class="input" name="address[address1]" value="{{ form.address1 }}" autocomplete="address-line1">
+</div>
+<div class="field">
+  <label class="field__label" for="AddressAddress2-{{ id_prefix }}">{{ 'customer.addresses.address2' | t }}</label>
+  <input type="text" id="AddressAddress2-{{ id_prefix }}" class="input" name="address[address2]" value="{{ form.address2 }}" autocomplete="address-line2">
+</div>
+<div class="contact-form__row">
+  <div class="field">
+    <label class="field__label" for="AddressCity-{{ id_prefix }}">{{ 'customer.addresses.city' | t }}</label>
+    <input type="text" id="AddressCity-{{ id_prefix }}" class="input" name="address[city]" value="{{ form.city }}" autocomplete="address-level2">
+  </div>
+  <div class="field">
+    <label class="field__label" for="AddressZip-{{ id_prefix }}">{{ 'customer.addresses.zip' | t }}</label>
+    <input type="text" id="AddressZip-{{ id_prefix }}" class="input" name="address[zip]" value="{{ form.zip }}" autocomplete="postal-code">
+  </div>
+</div>
+<div class="contact-form__row">
+  <div class="field">
+    <label class="field__label" for="AddressCountry-{{ id_prefix }}">{{ 'customer.addresses.country' | t }}</label>
+    <div class="select-wrap">
+      <select
+        id="AddressCountry-{{ id_prefix }}"
+        class="select"
+        name="address[country]"
+        data-default="{{ form.country }}"
+        autocomplete="country"
+        data-address-country-select
+      >
+        {{ all_country_option_tags }}
+      </select>
+      {% render 'icon', name: 'chevron-down', size: 14 %}
+    </div>
+  </div>
+  <div class="field">
+    <label class="field__label" for="AddressProvince-{{ id_prefix }}">{{ 'customer.addresses.province' | t }}</label>
+    <input type="text" id="AddressProvince-{{ id_prefix }}" class="input" name="address[province]" value="{{ form.province }}" autocomplete="address-level1">
+  </div>
+</div>
+<div class="field">
+  <label class="field__label" for="AddressPhone-{{ id_prefix }}">{{ 'customer.addresses.phone' | t }}</label>
+  <input type="tel" id="AddressPhone-{{ id_prefix }}" class="input" name="address[phone]" value="{{ form.phone }}" autocomplete="tel">
+</div>
+
+<script>
+  document.querySelectorAll('[data-address-country-select]').forEach((select) => {
+    const value = select.dataset.default;
+    if (value) {
+      [...select.options].forEach((option) => {
+        if (option.value === value || option.text === value) option.selected = true;
+      });
+    }
+  });
+</script>

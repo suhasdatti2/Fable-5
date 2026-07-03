@@ -1,0 +1,123 @@
+<!doctype html>
+<html
+  lang="{{ request.locale.iso_code }}"
+  data-motion="{% if settings.motion_enabled %}on{% else %}off{% endif %}"
+  data-smooth="{% if settings.smooth_scroll and settings.motion_enabled %}on{% else %}off{% endif %}"
+  data-reveal-style="{{ settings.reveal_style }}"
+>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="{{ settings.color_background }}">
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    {%- comment -%} Fonts: preload + font-face from Shopify font library {%- endcomment -%}
+    {{ settings.type_heading_font | font_url | preload_tag: as: 'font' }}
+    {{ settings.type_body_font | font_url | preload_tag: as: 'font' }}
+    {% style %}
+      {{ settings.type_heading_font | font_face: font_display: 'swap' }}
+      {{ settings.type_body_font | font_face: font_display: 'swap' }}
+      {%- assign body_bold = settings.type_body_font | font_modify: 'weight', 'bolder' -%}
+      {%- assign body_italic = settings.type_body_font | font_modify: 'style', 'italic' -%}
+      {%- if body_bold -%}{{ body_bold | font_face: font_display: 'swap' }}{%- endif -%}
+      {%- if body_italic -%}{{ body_italic | font_face: font_display: 'swap' }}{%- endif -%}
+    {% endstyle %}
+
+    {% render 'css-variables' %}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'components.css' | asset_url | stylesheet_tag }}
+    {{ 'sections.css' | asset_url | stylesheet_tag }}
+
+    <script src="{{ 'motion.js' | asset_url }}" type="module"></script>
+    <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+
+    <script>
+      document.documentElement.classList.add('js');
+      window.theme = {
+        routes: {
+          root: '{{ routes.root_url }}',
+          cart: '{{ routes.cart_url }}',
+          cartAdd: '{{ routes.cart_add_url }}',
+          cartChange: '{{ routes.cart_change_url }}',
+          cartUpdate: '{{ routes.cart_update_url }}',
+          predictiveSearch: '{{ routes.predictive_search_url }}',
+          search: '{{ routes.search_url }}'
+        },
+        moneyFormat: {{ shop.money_format | json }},
+        cartType: {{ settings.cart_type | json }},
+        strings: {
+          adding: {{ 'products.product.adding' | t | json }},
+          added: {{ 'products.product.added' | t | json }},
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }},
+          unavailable: {{ 'products.product.unavailable' | t | json }},
+          cartError: {{ 'cart.general.error' | t | json }},
+          shippingRemaining: {{ 'cart.general.shipping_remaining_html' | t: amount: '[amount]' | json }},
+          shippingUnlocked: {{ 'cart.general.shipping_unlocked' | t | json }},
+          wishlistEmpty: {{ 'general.wishlist.empty' | t | json }},
+          resultsCount: {{ 'search.results_with_count' | t: count: '[count]' | json }}
+        }
+      };
+    </script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ request.page_type | handle }} gradient-body">
+    <a class="skip-to-content visually-hidden-focusable" href="#MainContent">
+      {{ 'general.accessibility.skip_to_content' | t }}
+    </a>
+
+    <div class="page-transition" aria-hidden="true"></div>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main-content" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% section 'cart-drawer' %}
+
+    <quick-view-modal class="quick-view" hidden>
+      <div class="quick-view__overlay" data-quick-view-close></div>
+      <div class="quick-view__panel glass-panel" role="dialog" aria-modal="true" aria-label="{{ 'products.quick_view.label' | t }}">
+        <button type="button" class="quick-view__close icon-btn" data-quick-view-close aria-label="{{ 'general.accessibility.close' | t }}">
+          {% render 'icon', name: 'close' %}
+        </button>
+        <div class="quick-view__content" data-quick-view-content>
+          <div class="quick-view__spinner" aria-hidden="true"></div>
+        </div>
+      </div>
+    </quick-view-modal>
+
+    <div class="toast-stack" data-toast-stack aria-live="polite"></div>
+
+    <ul hidden>
+      <li id="a11y-refresh-page-message">{{ 'general.accessibility.refresh_page' | t }}</li>
+      <li id="a11y-new-window-message">{{ 'general.accessibility.link_messages.new_window' | t }}</li>
+    </ul>
+  </body>
+</html>

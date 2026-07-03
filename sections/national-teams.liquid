@@ -1,0 +1,133 @@
+<section class="section">
+  <div class="container container--wide">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title,
+      description: section.settings.description,
+      link_label: section.settings.link_label,
+      link_url: section.settings.link_url
+    %}
+
+    <div class="teams__grid" data-stagger="60">
+      {%- for block in section.blocks -%}
+        {%- assign collection = collections[block.settings.collection] -%}
+        <a
+          href="{{ block.settings.link | default: collection.url | default: '#' }}"
+          class="team-card"
+          data-reveal="scale"
+          {{ block.shopify_attributes }}
+        >
+          <div class="team-card__img media">
+            {%- assign team_image = block.settings.image | default: collection.featured_image -%}
+            {%- if team_image != blank -%}
+              {% render 'image', image: team_image, sizes: '(min-width: 990px) 25vw, 50vw' %}
+            {%- else -%}
+              <div class="placeholder-media">{{ 'image' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+            {%- endif -%}
+          </div>
+          <div class="team-card__body">
+            {%- if block.settings.flag != blank -%}
+              <span class="team-card__flag" aria-hidden="true">{{ block.settings.flag }}</span>
+            {%- endif -%}
+            <span class="team-card__name">{{ block.settings.name | escape }}</span>
+            {%- if block.settings.tagline != blank -%}
+              <span class="team-card__count">{{ block.settings.tagline | escape }}</span>
+            {%- elsif collection != blank -%}
+              <span class="team-card__count">{{ 'sections.collection_list.products_count' | t: count: collection.products_count }}</span>
+            {%- endif -%}
+          </div>
+          <span class="team-card__arrow">{% render 'icon', name: 'arrow-up-right', size: 17 %}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "National teams",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "48 nations"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Pick your side"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "All teams"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "team",
+      "name": "Team",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Team name",
+          "default": "Brazil"
+        },
+        {
+          "type": "text",
+          "id": "flag",
+          "label": "Flag emoji",
+          "default": "🇧🇷"
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "Tagline",
+          "default": "Seleção — 5x champions"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 16,
+  "presets": [
+    {
+      "name": "National teams",
+      "blocks": [
+        { "type": "team" },
+        { "type": "team", "settings": { "name": "Argentina", "flag": "🇦🇷", "tagline": "La Albiceleste — champions" } },
+        { "type": "team", "settings": { "name": "France", "flag": "🇫🇷", "tagline": "Les Bleus" } },
+        { "type": "team", "settings": { "name": "England", "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "tagline": "Three Lions" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

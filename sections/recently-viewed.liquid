@@ -1,0 +1,51 @@
+<section class="section">
+  <div class="container container--wide">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title
+    %}
+
+    <js-product-grid
+      class="grid grid--4 product-grid js-product-grid"
+      style="--grid-cols: 4;"
+      data-source="recent"
+      data-limit="{{ section.settings.limit }}"
+      data-hide-empty="true"
+      {% if request.page_type == 'product' %}data-exclude="{{ product.handle }}"{% endif %}
+    ></js-product-grid>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Back for more?"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Recently viewed"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Recently viewed"
+    }
+  ]
+}
+{% endschema %}

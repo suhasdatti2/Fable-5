@@ -1,0 +1,99 @@
+<div
+  class="marquee-section marquee-section--{{ section.settings.style }} marquee"
+  data-marquee
+  data-marquee-speed="{{ section.settings.speed }}"
+  {% if section.settings.reverse %}data-marquee-reverse{% endif %}
+  {% if section.settings.pause_on_hover %}data-marquee-pause{% endif %}
+>
+  <div class="marquee__track" data-marquee-track>
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <span class="marquee__item" {{ block.shopify_attributes }}>
+          {{ block.settings.text | escape }}
+          {% render 'icon', name: block.settings.icon, size: 36 %}
+        </span>
+      {%- endfor -%}
+    {%- else -%}
+      <span class="marquee__item">
+        {{ 'sections.marquee.default_text' | t }}
+        {% render 'icon', name: 'ball', size: 36 %}
+      </span>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Marquee",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "solid", "label": "Solid text" },
+        { "value": "outline", "label": "Outline text" },
+        { "value": "accent", "label": "Accent band" }
+      ],
+      "default": "solid"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Speed",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "checkbox",
+      "id": "reverse",
+      "label": "Reverse direction",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "phrase",
+      "name": "Phrase",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "World Cup 2026"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Divider icon",
+          "options": [
+            { "value": "ball", "label": "Football" },
+            { "value": "trophy", "label": "Trophy" },
+            { "value": "star", "label": "Star" }
+          ],
+          "default": "ball"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        { "type": "phrase" },
+        { "type": "phrase", "settings": { "text": "Wear your colours", "icon": "trophy" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

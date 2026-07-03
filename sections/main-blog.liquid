@@ -1,0 +1,75 @@
+<section class="section" style="padding-block-start: calc(var(--section-space) * 0.5);">
+  <div class="container container--wide">
+    <div class="utility-hero" data-stagger="100">
+      <span class="eyebrow eyebrow--plain" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+      <h1 class="display-lg" data-split data-reveal="lines">{{ blog.title | escape }}</h1>
+    </div>
+
+    {%- paginate blog.articles by section.settings.per_page -%}
+      <div class="blog-grid" data-stagger="80">
+        {%- for article in blog.articles -%}
+          <article class="article-card" data-reveal="">
+            <a href="{{ article.url }}" class="media article-card__media media--hover-zoom">
+              {%- if article.image -%}
+                {% render 'image', image: article.image, sizes: '(min-width: 990px) 33vw, 100vw' %}
+              {%- else -%}
+                <div class="placeholder-media">{{ 'image' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+              {%- endif -%}
+            </a>
+            <div class="article-card__meta">
+              <span>{{ article.published_at | date: format: 'date' }}</span>
+              {%- if section.settings.show_author -%}
+                <span>{{ article.author }}</span>
+              {%- endif -%}
+            </div>
+            <h2 class="article-card__title"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+            {%- if section.settings.show_excerpt -%}
+              <p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+            {%- endif -%}
+            <a href="{{ article.url }}" class="link-underline">
+              {{ 'blogs.article.read_more' | t }}
+              {% render 'icon', name: 'arrow-right', size: 14 %}
+            </a>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The magazine"
+    },
+    {
+      "type": "range",
+      "id": "per_page",
+      "label": "Articles per page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show excerpt",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

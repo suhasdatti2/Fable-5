@@ -1,0 +1,88 @@
+<section class="newsletter section--flush">
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="container newsletter__inner" data-stagger="110">
+    {%- if section.settings.eyebrow != blank -%}
+      <span class="eyebrow eyebrow--plain" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h2 class="display-lg" data-split data-reveal="lines">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <p class="text-lead" data-reveal="">{{ section.settings.text | escape }}</p>
+    {%- endif -%}
+
+    <div class="newsletter__form" data-reveal="">
+      {%- form 'customer', id: 'NewsletterSection-' | append: section.id -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="form-status form-status--success" role="status">
+            {% render 'icon', name: 'success', size: 18 %}
+            {{ 'general.newsletter.confirmation' | t }}
+          </p>
+        {%- else -%}
+          <div class="inline-field">
+            <input
+              type="email"
+              name="contact[email]"
+              id="NewsletterEmail-{{ section.id }}"
+              class="input"
+              value="{{ form.email }}"
+              placeholder="{{ 'general.newsletter.email_placeholder' | t }}"
+              aria-label="{{ 'general.newsletter.email_placeholder' | t }}"
+              autocomplete="email"
+              required
+            >
+            <button type="submit" class="btn btn--primary">{{ 'general.newsletter.submit' | t }}</button>
+          </div>
+          {%- if form.errors -%}
+            <p class="form-status form-status--error" role="alert" style="margin-block-start: 0.8rem;">
+              {% render 'icon', name: 'error', size: 18 %}
+              {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+            </p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+
+    {%- if section.settings.disclaimer != blank -%}
+      <p class="text-faint" style="font-size: 0.78rem;" data-reveal="fade">{{ section.settings.disclaimer | escape }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The team sheet"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Never miss a drop"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Kit launches, restocks and exclusive pre-orders — straight to your inbox."
+    },
+    {
+      "type": "text",
+      "id": "disclaimer",
+      "label": "Disclaimer",
+      "default": "No spam. Unsubscribe anytime."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

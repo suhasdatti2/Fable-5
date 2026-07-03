@@ -1,0 +1,143 @@
+<section class="section">
+  <div class="container container--wide">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title,
+      description: section.settings.description
+    %}
+
+    <div class="lookbook__scene" data-reveal="clip">
+      <div class="media" data-zoom>
+        {%- if section.settings.image != blank -%}
+          {% render 'image', image: section.settings.image, sizes: '100vw' %}
+        {%- else -%}
+          <div class="placeholder-media">{{ 'collection-1' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- assign product = block.settings.product -%}
+        <hotspot-point
+          class="hotspot{% if block.settings.y > 60 %} hotspot--flip{% endif %}"
+          style="left: {{ block.settings.x }}%; top: {{ block.settings.y }}%;"
+          {{ block.shopify_attributes }}
+        >
+          <button type="button" class="hotspot__dot" aria-expanded="false" aria-label="{{ 'sections.lookbook.view_product' | t }}">
+            {% render 'icon', name: 'plus', size: 15 %}
+          </button>
+          {%- if product != blank -%}
+            <a href="{{ product.url }}" class="hotspot__card glass-panel">
+              <span class="media">
+                {%- if product.featured_media -%}
+                  {% render 'image', image: product.featured_media, sizes: '64px', max_width: 200 %}
+                {%- endif -%}
+              </span>
+              <span>
+                <span class="hotspot__card-title">{{ product.title | escape }}</span>
+                <span class="hotspot__card-price">{{ product.price | money }}</span>
+              </span>
+            </a>
+          {%- endif -%}
+        </hotspot-point>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  if (!customElements.get('hotspot-point')) {
+    customElements.define(
+      'hotspot-point',
+      class extends HTMLElement {
+        connectedCallback() {
+          const dot = this.querySelector('.hotspot__dot');
+          dot?.addEventListener('click', () => {
+            const open = this.classList.toggle('is-open');
+            dot.setAttribute('aria-expanded', String(open));
+            if (open) {
+              this.parentElement.querySelectorAll('hotspot-point.is-open').forEach((other) => {
+                if (other !== this) {
+                  other.classList.remove('is-open');
+                  other.querySelector('.hotspot__dot')?.setAttribute('aria-expanded', 'false');
+                }
+              });
+            }
+          });
+        }
+      }
+    );
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Lookbook hotspots",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Lookbook"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop the scene"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Scene image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Hotspot",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "range",
+          "id": "x",
+          "label": "Horizontal position",
+          "min": 2,
+          "max": 98,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "y",
+          "label": "Vertical position",
+          "min": 2,
+          "max": 98,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Lookbook hotspots",
+      "blocks": [
+        { "type": "hotspot", "settings": { "x": 30, "y": 40 } },
+        { "type": "hotspot", "settings": { "x": 65, "y": 55 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+{%- comment -%}
+  Responsive, lazy, art-directable image helper.
+  Usage:
+    {% render 'image',
+      image: section.settings.image,
+      sizes: '(min-width: 990px) 50vw, 100vw',
+      class: 'hero__img',
+      loading: 'eager',
+      aspect: '4/5',
+      max_width: 2400
+    %}
+{%- endcomment -%}
+
+{%- liquid
+  assign loading = loading | default: 'lazy'
+  assign fetchpriority = fetchpriority | default: 'auto'
+  assign sizes = sizes | default: '100vw'
+  assign max_width = max_width | default: 2400
+-%}
+
+{%- if image != blank -%}
+  {%- capture srcset -%}
+    {%- assign widths = '320,480,640,750,960,1080,1280,1440,1680,1920,2200,2400' | split: ',' -%}
+    {%- for w in widths -%}
+      {%- assign w_num = w | plus: 0 -%}
+      {%- if w_num <= image.width and w_num <= max_width -%}
+        {{ image | image_url: width: w_num }} {{ w_num }}w,
+      {%- endif -%}
+    {%- endfor -%}
+    {{ image | image_url: width: image.width }} {{ image.width }}w
+  {%- endcapture -%}
+  <img
+    src="{{ image | image_url: width: 960 }}"
+    srcset="{{ srcset | strip_newlines | strip }}"
+    sizes="{{ sizes }}"
+    width="{{ image.width }}"
+    height="{{ image.height }}"
+    alt="{{ alt | default: image.alt | escape }}"
+    loading="{{ loading }}"
+    fetchpriority="{{ fetchpriority }}"
+    decoding="async"
+    class="{{ class }}"
+    {% if aspect %}style="aspect-ratio: {{ aspect }}; object-fit: cover;"{% endif %}
+    {{ attrs }}
+  >
+{%- else -%}
+  <div class="placeholder-media {{ class }}" {% if aspect %}style="aspect-ratio: {{ aspect }};"{% endif %}>
+    {{ placeholder | default: 'product-apparel-2' | placeholder_svg_tag: 'placeholder-media__svg' }}
+  </div>
+{%- endif -%}

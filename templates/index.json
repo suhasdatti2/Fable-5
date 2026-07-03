@@ -1,0 +1,204 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-cinematic",
+      "settings": {}
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "phrase-1": {
+          "type": "phrase",
+          "settings": { "text": "World Cup 2026", "icon": "trophy" }
+        },
+        "phrase-2": {
+          "type": "phrase",
+          "settings": { "text": "Wear your nation", "icon": "ball" }
+        }
+      },
+      "block_order": ["phrase-1", "phrase-2"],
+      "settings": { "style": "outline", "speed": 80 }
+    },
+    "featured": {
+      "type": "featured-products",
+      "settings": {}
+    },
+    "split": {
+      "type": "split-showcase",
+      "blocks": {
+        "pane-1": { "type": "pane", "settings": {} },
+        "pane-2": {
+          "type": "pane",
+          "settings": { "eyebrow": "Away", "title": "Away kits" }
+        }
+      },
+      "block_order": ["pane-1", "pane-2"],
+      "settings": {}
+    },
+    "teams": {
+      "type": "national-teams",
+      "blocks": {
+        "team-1": { "type": "team", "settings": {} },
+        "team-2": {
+          "type": "team",
+          "settings": { "name": "Argentina", "flag": "🇦🇷", "tagline": "La Albiceleste — champions" }
+        },
+        "team-3": {
+          "type": "team",
+          "settings": { "name": "France", "flag": "🇫🇷", "tagline": "Les Bleus" }
+        },
+        "team-4": {
+          "type": "team",
+          "settings": { "name": "Japan", "flag": "🇯🇵", "tagline": "Samurai Blue" }
+        }
+      },
+      "block_order": ["team-1", "team-2", "team-3", "team-4"],
+      "settings": {}
+    },
+    "countdown": {
+      "type": "countdown-banner",
+      "settings": {}
+    },
+    "players": {
+      "type": "featured-players",
+      "blocks": {
+        "player-1": { "type": "player", "settings": {} },
+        "player-2": { "type": "player", "settings": { "number": "7" } },
+        "player-3": { "type": "player", "settings": { "number": "9" } },
+        "player-4": { "type": "player", "settings": { "number": "11" } }
+      },
+      "block_order": ["player-1", "player-2", "player-3", "player-4"],
+      "settings": {}
+    },
+    "limited": {
+      "type": "limited-edition",
+      "blocks": {
+        "feature-1": { "type": "feature", "settings": {} },
+        "feature-2": {
+          "type": "feature",
+          "settings": { "icon": "shield", "text": "Certificate of authenticity" }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": { "icon": "truck", "text": "Priority worldwide shipping" }
+        }
+      },
+      "block_order": ["feature-1", "feature-2", "feature-3"],
+      "settings": {}
+    },
+    "stats": {
+      "type": "stats",
+      "blocks": {
+        "stat-1": { "type": "stat", "settings": {} },
+        "stat-2": {
+          "type": "stat",
+          "settings": { "value": "104", "label": "Matches played", "icon": "trophy" }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": { "value": "5", "suffix": "B", "label": "Global audience", "icon": "globe" }
+        },
+        "stat-4": {
+          "type": "stat",
+          "settings": { "value": "1", "label": "Trophy", "icon": "star" }
+        }
+      },
+      "block_order": ["stat-1", "stat-2", "stat-3", "stat-4"],
+      "settings": {}
+    },
+    "timeline": {
+      "type": "timeline",
+      "blocks": {
+        "moment-1": { "type": "moment", "settings": { "year": "1930" } },
+        "moment-2": { "type": "moment", "settings": { "year": "1970" } },
+        "moment-3": {
+          "type": "moment",
+          "settings": { "year": "2026", "heading": "Your chapter starts now" }
+        }
+      },
+      "block_order": ["moment-1", "moment-2", "moment-3"],
+      "settings": {}
+    },
+    "story": {
+      "type": "brand-story",
+      "settings": {}
+    },
+    "rail": {
+      "type": "horizontal-products",
+      "settings": {}
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "testimonial-1": { "type": "testimonial", "settings": {} },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": { "name": "Sofia R.", "role": "Verified buyer — Buenos Aires" }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": { "name": "Kenji T.", "role": "Verified buyer — Tokyo" }
+        }
+      },
+      "block_order": ["testimonial-1", "testimonial-2", "testimonial-3"],
+      "settings": {}
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question-1": { "type": "question", "settings": {} },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "How fast is shipping?",
+            "answer": "<p>Orders dispatch within 24 hours. Express worldwide delivery takes 2–5 business days with full tracking.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "What if my size doesn't fit?",
+            "answer": "<p>Easy 30-day returns and free size exchanges — the first exchange ships on us.</p>"
+          }
+        }
+      },
+      "block_order": ["question-1", "question-2", "question-3"],
+      "settings": {}
+    },
+    "instagram": {
+      "type": "instagram-gallery",
+      "blocks": {
+        "post-1": { "type": "post", "settings": {} },
+        "post-2": { "type": "post", "settings": {} },
+        "post-3": { "type": "post", "settings": {} },
+        "post-4": { "type": "post", "settings": {} },
+        "post-5": { "type": "post", "settings": {} },
+        "post-6": { "type": "post", "settings": {} }
+      },
+      "block_order": ["post-1", "post-2", "post-3", "post-4", "post-5", "post-6"],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "marquee",
+    "featured",
+    "split",
+    "teams",
+    "countdown",
+    "players",
+    "limited",
+    "stats",
+    "timeline",
+    "story",
+    "rail",
+    "testimonials",
+    "faq",
+    "instagram",
+    "newsletter"
+  ]
+}

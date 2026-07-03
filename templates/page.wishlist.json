@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "wishlist",
+      "settings": {}
+    },
+    "rail": {
+      "type": "horizontal-products",
+      "settings": {
+        "eyebrow": "Keep exploring",
+        "title": "You might rate these"
+      }
+    }
+  },
+  "order": ["main", "rail"]
+}

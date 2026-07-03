@@ -1,0 +1,39 @@
+{%- comment -%}
+  Shared animated section header.
+  Usage:
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title,
+      description: section.settings.description,
+      link_label: section.settings.link_label,
+      link_url: section.settings.link_url,
+      center: true,
+      heading_size: 'h2'
+    %}
+{%- endcomment -%}
+
+{%- liquid
+  assign heading_size = heading_size | default: 'h2'
+-%}
+
+{%- if eyebrow != blank or title != blank or description != blank or link_label != blank -%}
+  <header class="section-header{% if center %} section-header--center{% endif %}" data-stagger="90">
+    <div class="section-header__block">
+      {%- if eyebrow != blank -%}
+        <span class="eyebrow" data-reveal="fade">{{ eyebrow | escape }}</span>
+      {%- endif -%}
+      {%- if title != blank -%}
+        <h2 class="{{ heading_size }}" data-split data-reveal="lines">{{ title | escape }}</h2>
+      {%- endif -%}
+      {%- if description != blank -%}
+        <div class="section-header__desc" data-reveal="">{{ description }}</div>
+      {%- endif -%}
+    </div>
+    {%- if link_label != blank and link_url != blank -%}
+      <a href="{{ link_url }}" class="link-underline" data-reveal="">
+        {{ link_label | escape }}
+        {% render 'icon', name: 'arrow-up-right', size: 15 %}
+      </a>
+    {%- endif -%}
+  </header>
+{%- endif -%}

@@ -1,0 +1,126 @@
+<article class="article__body">
+  <div class="container container--narrow">
+    <header class="article-hero" data-stagger="100">
+      <a href="{{ blog.url }}" class="back-link" data-reveal="fade">
+        {% render 'icon', name: 'chevron-left', size: 14 %}
+        {{ blog.title | escape }}
+      </a>
+      <h1 class="h1 article-hero__title" data-split data-reveal="lines">{{ article.title | escape }}</h1>
+      <div class="article-card__meta" data-reveal="fade">
+        <span>{{ article.published_at | date: format: 'date' }}</span>
+        {%- if section.settings.show_author -%}<span>{{ article.author }}</span>{%- endif -%}
+      </div>
+    </header>
+  </div>
+
+  {%- if article.image and section.settings.show_image -%}
+    <div class="container">
+      <div class="article__media media" data-reveal="clip" data-zoom>
+        {% render 'image', image: article.image, sizes: '(min-width: 990px) 1200px, 100vw', loading: 'eager' %}
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="container container--narrow">
+    <div class="rte" data-reveal="">
+      {{ article.content }}
+    </div>
+
+    <footer class="article__footer">
+      {%- if article.tags.size > 0 -%}
+        <div class="active-facets">
+          {%- for tag in article.tags -%}
+            <a href="{{ blog.url }}/tagged/{{ tag | handle }}" class="chip">{{ tag }}</a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <a href="{{ blog.url }}" class="link-underline">
+        {{ 'blogs.article.back_to_blog' | t: title: blog.title }}
+        {% render 'icon', name: 'arrow-right', size: 14 %}
+      </a>
+    </footer>
+
+    {%- if blog.comments_enabled? -%}
+      <div class="comments">
+        <h2 class="h3">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="comment glass-panel">
+              <p class="rte">{{ comment.content }}</p>
+              <p class="comment__meta">{{ comment.author }} &mdash; {{ comment.created_at | date: format: 'date' }}</p>
+            </div>
+          {%- endfor -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'contact-form' -%}
+          <h3 class="h4">{{ 'blogs.comments.form_title' | t }}</h3>
+          {%- if form.posted_successfully? -%}
+            <p class="form-status form-status--success" role="status">
+              {% render 'icon', name: 'success', size: 18 %}
+              {%- if blog.moderated? -%}{{ 'blogs.comments.success_moderated' | t }}{%- else -%}{{ 'blogs.comments.success' | t }}{%- endif -%}
+            </p>
+          {%- endif -%}
+          {%- if form.errors -%}
+            <div class="form-status form-status--error" role="alert">
+              {% render 'icon', name: 'error', size: 18 %}
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+          <div class="contact-form__row">
+            <div class="field">
+              <label class="field__label" for="CommentAuthor">{{ 'blogs.comments.name' | t }}</label>
+              <input type="text" name="comment[author]" id="CommentAuthor" class="input" value="{{ form.author }}" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="CommentEmail">{{ 'blogs.comments.email' | t }}</label>
+              <input type="email" name="comment[email]" id="CommentEmail" class="input" value="{{ form.email }}" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="CommentBody">{{ 'blogs.comments.message' | t }}</label>
+            <textarea name="comment[body]" id="CommentBody" class="textarea" required>{{ form.body }}</textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">{{ 'blogs.comments.post' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ article.title | json }},
+    "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+    "author": { "@type": "Person", "name": {{ article.author | json }} },
+    {% if article.image %}"image": [{{ article.image | image_url: width: 1200 | prepend: 'https:' | json }}],{% endif %}
+    "publisher": { "@type": "Organization", "name": {{ shop.name | json }} }
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

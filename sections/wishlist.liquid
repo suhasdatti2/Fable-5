@@ -1,0 +1,52 @@
+<section class="section">
+  <div class="container container--wide">
+    <div class="utility-hero" data-stagger="100">
+      <span class="eyebrow eyebrow--plain" data-reveal="fade">{{ section.settings.eyebrow | escape }}</span>
+      <h1 class="display-lg" data-split data-reveal="lines">{{ section.settings.title | escape }}</h1>
+    </div>
+
+    <js-product-grid
+      class="grid grid--4 product-grid js-product-grid"
+      style="--grid-cols: 4;"
+      data-source="wishlist"
+      data-limit="24"
+      data-empty-text="{{ 'general.wishlist.empty' | t | escape }}"
+    ></js-product-grid>
+
+    <div class="text-center" style="margin-block-start: 3rem;">
+      <a href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}" class="btn btn--outline">
+        {{ 'general.continue_shopping' | t }}
+      </a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Saved for later"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Your wishlist"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Continue shopping link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wishlist"
+    }
+  ]
+}
+{% endschema %}

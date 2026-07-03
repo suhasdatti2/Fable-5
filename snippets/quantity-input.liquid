@@ -1,0 +1,30 @@
+{%- comment -%}
+  Quantity stepper.
+  Usage: {% render 'quantity-input', id: 'Quantity-1', value: 1, min: 1, line: 2, size: 'sm', name: 'quantity' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign value = value | default: 1
+  assign min = min | default: 1
+-%}
+
+<quantity-input class="qty{% if size == 'sm' %} qty--sm{% endif %}">
+  <button type="button" class="qty__btn" data-qty="minus" aria-label="{{ 'products.product.decrease_quantity' | t }}">
+    {% render 'icon', name: 'minus', size: 14 %}
+  </button>
+  <input
+    type="number"
+    class="qty__input"
+    {% if id %}id="{{ id }}"{% endif %}
+    {% if name %}name="{{ name }}"{% endif %}
+    value="{{ value }}"
+    min="{{ min }}"
+    inputmode="numeric"
+    autocomplete="off"
+    {% if line %}data-line="{{ line }}"{% endif %}
+    aria-label="{{ 'products.product.quantity' | t }}"
+  >
+  <button type="button" class="qty__btn" data-qty="plus" aria-label="{{ 'products.product.increase_quantity' | t }}">
+    {% render 'icon', name: 'plus', size: 14 %}
+  </button>
+</quantity-input>

@@ -1,0 +1,97 @@
+{%- liquid
+  assign collection = collections[section.settings.collection]
+  assign limit = section.settings.limit
+-%}
+
+<section class="section">
+  <div class="container container--wide">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title,
+      description: section.settings.description,
+      link_label: section.settings.link_label,
+      link_url: collection.url
+    %}
+
+    <div class="grid grid--{{ section.settings.columns }} product-grid" data-stagger="70" style="--grid-cols: {{ section.settings.columns }};">
+      {%- if collection != blank -%}
+        {%- for product in collection.products limit: limit -%}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <article class="product-card" data-reveal="">
+            <div class="product-card__media-wrap">
+              <div class="media product-card__media">
+                {{ 'product-apparel-' | append: forloop.index | placeholder_svg_tag: 'placeholder-media__svg' }}
+              </div>
+            </div>
+            <div class="product-card__info">
+              <h3 class="product-card__title">{{ 'sections.featured_products.placeholder_title' | t }}</h3>
+              <div class="price"><span class="price__current">$120</span></div>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured jerseys",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The starting XI"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Featured jerseys"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "View all"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured jerseys"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,105 @@
+<section class="section">
+  <div class="container container--wide">
+    {% render 'section-header',
+      eyebrow: section.settings.eyebrow,
+      title: section.settings.title,
+      description: section.settings.description
+    %}
+
+    <div class="collections-grid" data-stagger="90">
+      {%- for block in section.blocks -%}
+        {%- assign collection = collections[block.settings.collection] -%}
+        <a
+          href="{{ collection.url | default: '#' }}"
+          class="team-card glow-ring"
+          data-reveal="clip"
+          {{ block.shopify_attributes }}
+        >
+          <div class="team-card__img media" data-zoom>
+            {%- assign card_image = block.settings.image | default: collection.featured_image -%}
+            {%- if card_image != blank -%}
+              {% render 'image', image: card_image, sizes: '(min-width: 990px) 33vw, (min-width: 600px) 50vw, 100vw' %}
+            {%- else -%}
+              <div class="placeholder-media">{{ 'collection-3' | placeholder_svg_tag: 'placeholder-media__svg' }}</div>
+            {%- endif -%}
+          </div>
+          <div class="team-card__body">
+            <span class="team-card__name">
+              {%- if block.settings.title != blank -%}
+                {{ block.settings.title | escape }}
+              {%- elsif collection != blank -%}
+                {{ collection.title | escape }}
+              {%- else -%}
+                {{ 'sections.collection_list.placeholder' | t }}
+              {%- endif -%}
+            </span>
+            {%- if collection != blank -%}
+              <span class="team-card__count">{{ 'sections.collection_list.products_count' | t: count: collection.products_count }}</span>
+            {%- endif -%}
+          </div>
+          <span class="team-card__arrow">{% render 'icon', name: 'arrow-up-right', size: 17 %}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "World Cup collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Group stage"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Shop by collection"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Custom image",
+          "info": "Overrides the collection image."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Custom title"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "World Cup collections",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}
